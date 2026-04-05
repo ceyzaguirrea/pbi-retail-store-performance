@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "44dd000000000002",
+  "position": { "x": 156, "y": 10, "z": 0, "height": 44, "width": 260, "tabOrder": 2000 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Field": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Calendario" } }, "Property": "NombreMes" } },
+              "queryRef": "Calendario.NombreMes",
+              "nativeQueryRef": "NombreMes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

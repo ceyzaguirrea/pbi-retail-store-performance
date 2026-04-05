@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["fnLoad_csv","Earnings","EarningsBudget","DesempeñoTiendas","VentasFrescos","SatisfacciónClientes","StoreLocations","UbicacionesGeográficas","Tiendas","Categorías","PreguntasEncuesta","_Porcentaje","_FiltroUmbral","Calendario","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Calendario
+ref table DesempeñoTiendas
+ref table VentasFrescos
+ref table SatisfacciónClientes
+ref table Tiendas
+ref table Categorías
+ref table PreguntasEncuesta
+ref table _Porcentaje
+ref table _FiltroUmbral
+ref table UbicacionesGeográficas
+ref table Medidas
+
+ref cultureInfo en-US
+

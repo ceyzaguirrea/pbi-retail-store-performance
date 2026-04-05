@@ -1,0 +1,71 @@
+/// Dimensión de preguntas de encuesta de satisfacción. 90 mediciones agrupadas en focos y áreas.
+table PreguntasEncuesta
+	lineageTag: f4e8469e-6c43-4aa7-a99e-0f0780e19653
+
+	/// Texto de la pregunta o medición de la encuesta de satisfacción.
+	column Medición
+		dataType: string
+		lineageTag: d15cfd70-6f66-4a0a-a559-1eab0e403432
+		summarizeBy: none
+		sourceColumn: Measurement
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Foco de evaluación: Cleanliness, Customer Service, Infrastructure, Assortment, Quality.
+	column FocoEvaluación
+		dataType: string
+		lineageTag: 341462a0-f4ca-47bc-9efa-bf4798a03e71
+		summarizeBy: none
+		sourceColumn: Focus
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Área específica dentro del foco (ej. Parking, Coffee machines, Restrooms).
+	column Área
+		dataType: string
+		lineageTag: 8f8f6415-6b06-4667-9fb1-fe9b674596fc
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Orden numérico de presentación del foco. Oculto — solo para ordenamiento.
+	column OrdenFoco
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c5c98b1-50f8-4186-90f4-fbe6fbfdc9fb
+		summarizeBy: none
+		sourceColumn: Focus Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Identificador único de medición (índice generado). Clave primaria — FK en SatisfacciónClientes.
+	column IdMedición
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6ce9655-981b-4d4d-b70d-6bab09f1c8da
+		summarizeBy: none
+		sourceColumn: MeasurementID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PreguntasEncuesta = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "SurveyCategory.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"Measurement", "Focus", "Area", "Focus Sort"}, {"Measurement", "Focus", "Area", "Focus Sort"}),
+				    TiparColumnas = Table.TransformColumnTypes(ExpandirColumnas,{{"Measurement", type text}, {"Focus", type text}, {"Area", type text}, {"Focus Sort", Int64.Type}}),
+				    AgregarIndice = Table.AddIndexColumn(TiparColumnas, "MeasurementID", 1, 1, Int64.Type)
+				in
+				    AgregarIndice
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

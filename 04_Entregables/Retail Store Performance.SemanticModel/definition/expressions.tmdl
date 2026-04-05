@@ -1,0 +1,67 @@
+expression fnLoad_csv =
+		let fnLoadCsv = (FileContent as binary) as table =>
+		    let
+		        Source = Csv.Document(
+		            FileContent,
+		            [
+		                Delimiter = ",",
+		                Encoding = 65001,
+		                QuoteStyle = QuoteStyle.Csv
+		            ]
+		        ),
+		        Promote = Table.PromoteHeaders(Source, [IgnoreErrors=true])
+		    in
+		        Promote
+		in
+		    fnLoadCsv
+	lineageTag: 621540a1-23da-4cbc-a2d6-90bb47f2b152
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression Earnings =
+		let
+		    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+		    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Earnings.csv")),
+		    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+		    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+		    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"Actual", "DateStoreKey"}, {"Actual", "DateStoreKey"})
+		in
+		    #"Expanded Table"
+	lineageTag: 53991c17-9c10-40fd-a73f-dbb040ce7b50
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression EarningsBudget =
+		let
+		    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+		    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "EarningsBudget.csv")),
+		    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+		    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+		    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"Budget", "DateStoreKey"}, {"Budget", "DateStoreKey"})
+		in
+		    #"Expanded Table"
+	lineageTag: 426dfe5d-ed80-4f46-ba0b-6e62bac0ecbe
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression StoreLocations =
+		let
+		    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+		    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "StoreLocations.csv")),
+		    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+		    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+		    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"Store", "Country", "City", "Post Code", "GeoCodeKey"}, {"Store", "Country", "City", "Post Code", "GeoCodeKey"})
+		in
+		    #"Expanded Table"
+	lineageTag: fded2b8f-c6c9-4717-b000-fa7b751cf457
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

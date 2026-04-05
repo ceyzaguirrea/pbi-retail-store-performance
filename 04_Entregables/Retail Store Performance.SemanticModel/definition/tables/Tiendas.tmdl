@@ -1,0 +1,124 @@
+/// Maestro de tiendas con jerarquía Region > District > Store. 468 tiendas en múltiples países.
+table Tiendas
+	lineageTag: 918eda59-8c51-48d4-b510-c30a09a0d11e
+
+	/// Identificador único de tienda. Clave primaria de la dimensión.
+	column IdTienda
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c195e76-92f1-419c-98c4-035e8211062f
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = User
+
+	/// Formato de la tienda (ej. Regular, Express).
+	column TipoTienda
+		dataType: string
+		lineageTag: 204c5a2d-d10c-4fce-9e42-16a9a9a8a766
+		summarizeBy: none
+		sourceColumn: Store Type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del gerente de distrito responsable de esta tienda.
+	column GerenteDistrito
+		dataType: string
+		lineageTag: ee0450c8-0eec-43f9-8d60-9da035d44568
+		summarizeBy: none
+		sourceColumn: District Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del distrito al que pertenece la tienda.
+	column NombreDistrito
+		dataType: string
+		lineageTag: 6bce7263-f3a1-452b-906e-8554ce61ae56
+		summarizeBy: none
+		sourceColumn: District Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del mercado regional al que pertenece la tienda.
+	column RegiónMercado
+		dataType: string
+		lineageTag: abb8d9a2-8e4e-4068-83ba-5a529844af2c
+		summarizeBy: none
+		sourceColumn: Region Market
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del gerente del mercado regional.
+	column GerenteMercado
+		dataType: string
+		lineageTag: 605a1451-0c02-4f2c-9e04-3377dae3622d
+		summarizeBy: none
+		sourceColumn: Region Market Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre del gerente de la tienda a nivel de región.
+	column GerenteRegión
+		dataType: string
+		lineageTag: ba269755-1356-4276-a3e6-90d3b65f7532
+		summarizeBy: none
+		sourceColumn: Region Store Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// País donde está ubicada la tienda.
+	column País
+		dataType: string
+		lineageTag: 1153d476-980f-42f9-9876-68905094463f
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ciudad donde está ubicada la tienda.
+	column Ciudad
+		dataType: string
+		lineageTag: 53ff4de6-a953-43a3-8a77-d5c2b07bf786
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Código postal de la tienda.
+	column CódigoPostal
+		dataType: string
+		lineageTag: 2bcc3d93-f9ab-44a7-95ba-7ad45edc42aa
+		summarizeBy: none
+		sourceColumn: Post Code
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clave de geocodificación. FK a UbicacionesGeográficas. Oculta.
+	column ClaveGeo
+		dataType: string
+		isHidden
+		lineageTag: 2c8480d8-8a7e-4585-bc67-23c07f2bf03c
+		summarizeBy: none
+		sourceColumn: GeoCodeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tiendas = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Stores.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"Store", "Store Type", "District Manager Name", "District Name", "Region Market", "Region Market Manager", "Region Store Manager Name"}, {"Store", "Store Type", "District Manager Name", "District Name", "Region Market", "Region Market Manager", "Region Store Manager Name"}),
+				    UnirLocalizaciones = Table.NestedJoin(ExpandirColumnas, {"Store"}, StoreLocations, {"Store"}, "StoreLocations", JoinKind.LeftOuter),
+				    ExpandirLocalizaciones = Table.ExpandTableColumn(UnirLocalizaciones, "StoreLocations", {"Country", "City", "Post Code", "GeoCodeKey"}, {"Country", "City", "Post Code", "GeoCodeKey"}),
+				    TiparColumnas = Table.TransformColumnTypes(ExpandirLocalizaciones,{{"Store", Int64.Type}, {"Store Type", type text}, {"District Manager Name", type text}, {"District Name", type text}, {"Region Market", type text}, {"Region Market Manager", type text}, {"Region Store Manager Name", type text}, {"Country", type text}, {"City", type text}, {"Post Code", type text}, {"GeoCodeKey", type text}})
+				in
+				    TiparColumnas
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

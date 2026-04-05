@@ -1,0 +1,101 @@
+/// Dimensión geográfica. Contiene coordenadas lat/long por geocódigo. Vinculada a Tiendas para mapas.
+table UbicacionesGeográficas
+	lineageTag: b8d31206-3723-4483-a77c-5f28301d3408
+
+	/// Código de país ISO (ej. US, GB, DE).
+	column CódigoPaís
+		dataType: string
+		lineageTag: a6031636-ce03-491a-8600-fb4251c71208
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clave de geocodificación. PK de la tabla. FK desde Tiendas.
+	column ClaveGeo
+		dataType: string
+		lineageTag: 449e381e-de98-4ceb-ab31-7ccc70c7629e
+		summarizeBy: none
+		sourceColumn: GeoCodeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Estado o provincia de la ubicación.
+	column Estado
+		dataType: string
+		lineageTag: fb766c09-cf42-468f-b26a-a91cbe3e726a
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Condado o municipio de la ubicación.
+	column Condado
+		dataType: string
+		lineageTag: 4404c013-80a3-4fe4-98ed-3c7da00aa387
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Latitud geográfica en grados decimales.
+	column Latitud
+		dataType: double
+		lineageTag: d90eb792-ca09-42f4-bd17-98a9dba06173
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Longitud geográfica en grados decimales.
+	column Longitud
+		dataType: double
+		lineageTag: ccf089e6-6ed3-4263-8eb5-524a558e384f
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Nivel de precisión del geocódigo. Oculto — uso técnico.
+	column Precisión
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 533180c7-db92-4c0b-aaa5-3ba07692258a
+		summarizeBy: sum
+		sourceColumn: Accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Coordenadas en formato texto "lat,long". Oculta — usar Latitud y Longitud por separado.
+	column Coordenadas
+		dataType: string
+		isHidden
+		lineageTag: ea423b74-418e-4d31-be88-df103f6d5fb9
+		summarizeBy: none
+		sourceColumn: Coordinates
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UbicacionesGeográficas = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "StoreGeoLocations.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"Country Code", "GeoCodeKey", "State", "County", "Latitude", "Longitude", "Accuracy", "Coordinates"}, {"Country Code", "GeoCodeKey", "State", "County", "Latitude", "Longitude", "Accuracy", "Coordinates"}),
+				    TiparColumnas = Table.TransformColumnTypes(ExpandirColumnas,{{"Country Code", type text}, {"GeoCodeKey", type text}, {"State", type text}, {"County", type text}, {"Accuracy", Int64.Type}, {"Coordinates", type text}}),
+				    TiparNumeros = Table.TransformColumnTypes(TiparColumnas,{{"Latitude", type number}, {"Longitude", type number}}, "en-US")
+				in
+				    TiparNumeros
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

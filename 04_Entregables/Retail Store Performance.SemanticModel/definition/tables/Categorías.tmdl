@@ -1,0 +1,41 @@
+/// Dimensión de categorías de productos de alimentos frescos. 11 categorías.
+table Categorías
+	lineageTag: 3580b559-f41c-443a-adbf-620e04cd8566
+
+	/// Identificador único de categoría. FK en VentasFrescos. Oculto.
+	column IdCategoría
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 330d29f7-1346-4741-85f8-45bfd3f1567d
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre de la categoría de alimento fresco (ej. Fresh Sandwiches, Hot Food).
+	column Categoría
+		dataType: string
+		lineageTag: 05f7e2a2-448b-4832-ac50-578c3619e132
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Categorías = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Category.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"CategoryID", "Category"}, {"CategoryID", "Category"}),
+				    TiparColumnas = Table.TransformColumnTypes(ExpandirColumnas,{{"CategoryID", Int64.Type}, {"Category", type text}})
+				in
+				    TiparColumnas
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

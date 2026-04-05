@@ -1,0 +1,31 @@
+/// Tabla técnica de slicer. Valores decimales de 0 a 1 para filtrar tiendas por % cumplimiento.
+table _Porcentaje
+	lineageTag: 0027d4a3-f5d2-4e7b-bb81-c6d34bfc9853
+
+	/// Valor decimal del slicer (ej. 0.70 = 70%). Usado para filtrar tiendas por cumplimiento.
+	column _Porcentaje
+		dataType: double
+		formatString: 0%
+		lineageTag: c45647d4-aa67-4d6b-8b8d-751a64e721ff
+		summarizeBy: none
+		sourceColumn: _Percent
+
+		annotation SummarizationSetBy = User
+
+	partition _Porcentaje = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Percent.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"_Percent"}, {"_Percent"}),
+				    TiparColumnas = Table.TransformColumnTypes(ExpandirColumnas,{{"_Percent", type number}}, "en-US")
+				in
+				    TiparColumnas
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,68 @@
+/// Tabla de hechos de desempeño financiero de tiendas. Granularidad: Fecha + Tienda. Contiene ventas reales y presupuesto.
+table DesempeñoTiendas
+	lineageTag: 5ea88d59-8e38-4f92-b06a-82db81a9ffe4
+
+	/// Ventas reales de la tienda en USD para el período.
+	column Actual
+		dataType: decimal
+		formatString: $#,##0
+		lineageTag: f609635c-ae01-41c1-9135-d4c24e95e525
+		summarizeBy: none
+		sourceColumn: Actual
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CL"}
+
+	/// Fecha del registro. FK a Calendario. Oculta.
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: e3870f24-5134-4a08-9aa5-c0a7c0940396
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Identificador de tienda. FK a Tiendas. Oculto.
+	column Store
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eaef2840-15bf-4ad2-a7f0-dd722bf8f289
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = User
+
+	/// Presupuesto de ventas de la tienda en USD para el período.
+	column Budget
+		dataType: decimal
+		formatString: $#,##0
+		lineageTag: f1333ef7-1224-4181-82c3-4a7aa9f960f9
+		summarizeBy: none
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CL"}
+
+	partition DesempeñoTiendas = m
+		mode: import
+		source =
+				let
+				    UnirPresupuesto = Table.NestedJoin(Earnings, {"DateStoreKey"}, EarningsBudget, {"DateStoreKey"}, "EarningsBudget", JoinKind.LeftOuter),
+				    ExpandirPresupuesto = Table.ExpandTableColumn(UnirPresupuesto, "EarningsBudget", {"Budget"}, {"Budget"}),
+				    SepararFechaTienda = Table.SplitColumn(ExpandirPresupuesto, "DateStoreKey", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"Date", "Store"}),
+				    TiparFecha = Table.TransformColumnTypes(SepararFechaTienda, {{"Date", type date}}, "en-US"),
+				    TiparColumnas = Table.TransformColumnTypes(TiparFecha,{{"Actual", Currency.Type}, {"Store", Int64.Type}, {"Budget", Currency.Type}})
+				in
+				    TiparColumnas
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

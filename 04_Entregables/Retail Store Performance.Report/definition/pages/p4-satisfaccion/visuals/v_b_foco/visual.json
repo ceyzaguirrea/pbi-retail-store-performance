@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "44dd000000000005",
+  "position": { "x": 16, "y": 304, "z": 0, "height": 406, "width": 540, "tabOrder": 5000 },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "PreguntasEncuesta" } }, "Property": "FocoEvaluación" } },
+              "queryRef": "PreguntasEncuesta.FocoEvaluación",
+              "nativeQueryRef": "FocoEvaluación"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Medidas" } }, "Property": "Puntaje satisfacción" } },
+              "queryRef": "Medidas.Puntaje satisfacción",
+              "nativeQueryRef": "Puntaje satisfacción"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Medidas" } }, "Property": "Objetivo satisfacción" } },
+              "queryRef": "Medidas.Objetivo satisfacción",
+              "nativeQueryRef": "Objetivo satisfacción"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

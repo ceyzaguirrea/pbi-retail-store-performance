@@ -1,0 +1,248 @@
+﻿Nombre de Hoja	ID de Objeto	Nombre de Objeto	Situación	Expresión
+Dashboard	CH116	 	Chart Main Expression	=Sum({<Year={$(=Max(Year))}>} Actual)
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=sum({<Year={$(=max(Year))}>} Actual)
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=sum({<Year={$(=max(Year))}>} Actual)/1000
+
+
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=sum({<Year={$(=max(Year)-1)}>} Actual)/1000
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=if(Sum({$<Year={$(=Max(Year)-1)}>} Actual) <> 0,
+If(Sum({$<Year={$(=Max(Year))}>} Actual) <> 0,
+
+(((sum({$<Year={$(=max(Year))}>} Actual)/1000)
+-(sum({$<Year={$(=max(Year)-1)}>} Actual)/1000))
+/(sum({$<Year={$(=max(Year)-1)}>} Actual)/1000))))
+
+
+
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=if(Column(4) < 0,'▼')
+
+
+
+
+
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=sum({$<Year={$(=max(Year))}, Same_Store={'Yes'}>} Sales)/1000
+
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=sum({$<Year={$(=max(Year)-1)}, Same_Store={'Yes'}>} Sales)/1000
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=((sum({$<Year={$(=max(Year))}, Same_Store={'Yes'}>} Sales))
+-
+(sum({$<Year={$(=max(Year)-1)}, Same_Store={'Yes'}>} Sales)))
+/
+(sum({$<Year={$(=max(Year)-1)}, Same_Store={'Yes'}>} Sales))
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=if(Column(8) < 0,'▼')
+
+
+
+
+
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=sum({$<Year={$(=max(Year))}>} Score)
+/sum({$<Year={$(=max(Year))}>} _AnswerCount)
+
+Dashboard	CH123	Year to Date Division Scorecard (thousands)	Chart Main Expression	=if(Column(10) < 0.75,'▼')
+
+
+
+
+
+
+Sales	CH137	Sales Trend	Chart Main Expression	=Sum(Actual)
+
+	CH154	Fresh Food Sales by Category	Chart Main Expression	=Sum(Sales)/Sum(TOTAL Sales)
+	CH154	Fresh Food Sales by Category	Chart Main Expression	=Sum(Sales)
+Dashboard	CH159	Customer Satisfaction	Chart Main Expression	=sum({$<Year={$(=max(Year))}>} Score)
+/sum({$<Year={$(=max(Year))}>} _AnswerCount)
+Dashboard	CH159	Customer Satisfaction	Chart Main Expression	=1-
+(sum({$<Year={$(=max(Year))}>} Score)
+/sum({$<Year={$(=max(Year))}>} _AnswerCount))
+
+Dashboard	CH160	Sales	Chart Main Expression	=Sum({<Year={$(=Max(Year))}>} Actual)
+Dashboard	CH160	Sales	Chart Main Expression	=Sum({<Year={$(=Max(Year))}>} Budget) - Sum({<Year={$(=Max(Year))}>} Actual)
+Dashboard	CH160	Sales	Chart Main Expression	=Sum({<Year={$(=Max(Year))}>} Actual) / Sum({<Year={$(=Max(Year))}>} Budget)
+Dashboard	CH162	Fresh Food Sales	Chart Main Expression	=sum({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Sales)
+Dashboard	CH162	Fresh Food Sales	Chart Main Expression	=(600*DayNumberOfYear(max(MonthEnd(Date)))*Count({<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} DISTINCT Store))
+- 
+sum({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Sales)
+
+
+
+Dashboard	CH162	Fresh Food Sales	Chart Main Expression	=(sum({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Sales))
+/
+(600*DayNumberOfYear(max(MonthEnd(Date)))*Count({<Same_Store = {'Yes'}>} DISTINCT Store))
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=sum({$<Year = {$(=max(Year)-1)}>} Actual)/1000
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=sum({$<Year = {$(=max(Year))}>} Actual)/1000
+
+
+
+
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=Column(2) - Column(1)
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=if(Column(3) < 0,'▼')
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=sum({$<Year = {$(=max(Year))}>} Budget)/1000
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=Column(2) - Column(5)
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=if(Column(6) < 0,'▼')
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=Sum({$<Year={$(=Max(Year)-1)}, MonthNumber = {$(=Max(MonthNumber))}>} Actual)/1000
+
+
+
+
+
+
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=Sum({$<Year={$(=Max(Year))}, MonthNumber = {$(=Max(MonthNumber))}>} Actual)/1000
+
+
+
+
+
+
+
+
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=Column(9) - Column(8) 
+
+
+
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=if(Column(10) < 0,'▼')
+
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=Sum({$<Year={$(=Max(Year))}, MonthNumber = {$(=Max(MonthNumber))}>} Budget)/1000
+
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=Column(9) - Column(12) 
+
+
+
+
+
+Sales	CH169	Sales Performance (in thousands)	Chart Main Expression	=if(Column(13) < 0,'▼')
+
+
+
+	CH171	2015 YTD Sales vs Average Daily Sales	Chart Main Expression	=sum({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Sales)
+/Count({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Distinct Store)
+/DayNumberOfYear(max(MonthEnd(Date)))
+	CH171	2015 YTD Sales vs Average Daily Sales	Chart Main Expression	=sum({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Sales)
+
+	CH171	2015 YTD Sales vs Average Daily Sales	Chart Main Expression	=Count({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Distinct Store)
+
+	CH172	Sales by Category/Region/Store Type	Chart Main Expression	=Sum({<Year={$(=max(Year))}, Same_Store={'Yes'}>} Sales)
+	CH172	Sales by Category/Region/Store Type	Chart Main Expression	=Sum({<Year={$(=max(Year)-1)}, Same_Store={'Yes'}>} Sales)
+	CH172	Sales by Category/Region/Store Type	Chart Main Expression	=1-
+(Sum({<Year={$(=max(Year)-1)}, Same_Store={'Yes'}>} Sales)
+/
+Sum({<Year={$(=max(Year))}, Same_Store={'Yes'}>} Sales))
+
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	=sum({$<Year = {$(=max(Year))}>} Score)
+/sum({$<Year = {$(=max(Year))}>} _AnswerCount)
+//sum({$<Year = {$(=max(Year))}, Month = {"<=$(=max({<Year={$(=max(Year))}>} Month))"}>} Score)
+///sum({$<Year = {$(=max(Year))}, Month = {"<=$(=max({<Year={$(=max(Year))}>} Month))"}>} _AnswerCount)
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	==if(sum({$<Year = {$(=max(Year))}>} Score)
+/sum({$<Year = {$(=max(Year))}>} _AnswerCount)> 0, num(.85, '#,##0.00%'), num(0, '#,##0.00%'))
+
+//if(sum({$<Year = {$(=max(Year))}, Month = {"<=$(=max({<Year={$(=max(Year))}>} Month))"}>} Score)
+///sum({$<Year = {$(=max(Year))}, Month = {"<=$(=max({<Year={$(=max(Year))}>} Month))"}>} _AnswerCount)> 0, .85, 0)
+
+
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	=Column(1)-Column(2)
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	=if(Column(3) < 0,'▼')
+
+
+
+
+
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	=Sum({$<Year={$(=Max(Year))}, MonthNumber = {$(=Max(MonthNumber))}>}  Score)
+/Sum({$<Year={$(=Max(Year))}, MonthNumber = {$(=Max(MonthNumber))}>} _AnswerCount)
+
+
+
+
+
+
+
+
+
+
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	=If(Sum({$<Year={$(=Max(Year))}, MonthNumber = {$(=Max(MonthNumber))}>}  Score)
+/Sum({$<Year={$(=Max(Year))}, MonthNumber = {$(=Max(MonthNumber))}>}  _AnswerCount) > 0, num(.85, '#,##0.00%'), num(0, '#,##0.00%'))
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	=Column(5)-Column(6)
+Customer Satisfaction	CH176	2015 Customer Service Scores	Chart Main Expression	=if(Column(7) < 0,'▼')
+
+
+
+
+
+Customer Satisfaction	CH178	2015 Focus Trend	Chart Main Expression	=sum({$<Year = {$(=max(Year))}>} Score)
+/sum({$<Year = {$(=max(Year))}>} _AnswerCount)
+//sum({$<Year = {$(=max(Year))}, Month = {"<=$(=max({<Year={$(=max(Year))}>} Month))"}>} Score)
+///sum({$<Year = {$(=max(Year))}, Month = {"<=$(=max({<Year={$(=max(Year))}>} Month))"}>} _AnswerCount)
+
+//Sum(Score)/Sum(_AnswerCount)
+	CH179	2015 Customer Service Score Details	Chart Main Expression	=sum({$<Year = {$(=max(Year))}>} Score)
+
+	CH179	2015 Customer Service Score Details	Chart Main Expression	=sum({$<Year = {$(=max(Year))}>} _AnswerCount)
+
+	CH179	2015 Customer Service Score Details	Chart Main Expression	==Column(1)/Column(2)
+Dashboard	CH188	Bottom Stores by Customer Satis	Chart Main Expression	=Sum({<Year={$(=Max(Year))}>} Actual)
+Dashboard	CH188	Bottom Stores by Customer Satis	Chart Main Expression	=sum({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Sales)
+/Count({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Distinct Store)
+/DayNumberOfYear(max(MonthEnd(Date)))
+Dashboard	CH188	Bottom Stores by Customer Satis	Chart Main Expression	=num(sum({$<Year={$(=max(Year))}>} Score)
+/sum({$<Year={$(=max(Year))}>} _AnswerCount)
+, '#,##0.00%')
+Dashboard	CH189	Top Stores by Customer Satis	Chart Main Expression	=Sum({<Year={$(=Max(Year))}>} Actual)
+
+Dashboard	CH189	Top Stores by Customer Satis	Chart Main Expression	=sum({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Sales)
+/Count({$<Year = {$(=max(Year))}, Same_Store = {'Yes'}>} Distinct Store)
+/DayNumberOfYear(max(MonthEnd(Date)))
+Dashboard	CH189	Top Stores by Customer Satis	Chart Main Expression	=sum({$<Year={$(=max(Year))}>} Score)
+/sum({$<Year={$(=max(Year))}>} _AnswerCount)
+Store Map	CH194	467 stores	Chart Main Expression	=if(GetSelectedCount(_ShowStores)=1 and Sum(Actual)/Sum(Budget)>=1, Sum(Actual)/1000,
+		if(GetSelectedCount(_Percent)=1 and Floor((Sum(Actual)/Sum(Budget))*100)=_Percent*100,Sum(Actual)/1000,
+			if(GetSelectedCount(_Percent)=0, Sum(Actual)/1000,
+				if(Sum(Actual)/Sum(Budget)>Min(_Percent) and Sum(Actual)/Sum(Budget)<=Max(_Percent), Sum(Actual)/1000))))
+Store Map	CH194	467 stores	Chart Main Expression	=if(GetSelectedCount(_ShowStores)=1 and Sum(Actual)/Sum(Budget)>=1, Sum(Budget)/1000,
+		if(GetSelectedCount(_Percent)=1 and Floor((Sum(Actual)/Sum(Budget))*100)=_Percent*100,Sum(Budget)/1000,
+			if(GetSelectedCount(_Percent)=0, Sum(Budget)/1000,
+				if(Sum(Actual)/Sum(Budget)>Min(_Percent) and Sum(Actual)/Sum(Budget)<=Max(_Percent), Sum(Budget)/1000))))
+Store Map	CH194	467 stores	Chart Main Expression	=if(GetSelectedCount(_ShowStores)=1 and Sum(Actual)/Sum(Budget)>=1, Sum(Actual)/Sum(Budget),
+		if(GetSelectedCount(_Percent)=1 and Floor((Sum(Actual)/Sum(Budget))*100)=_Percent*100,Sum(Actual)/Sum(Budget),
+			if(GetSelectedCount(_Percent)=0, Sum(Actual)/Sum(Budget),
+				if(Sum(Actual)/Sum(Budget)>Min(_Percent) and Sum(Actual)/Sum(Budget)<=Max(_Percent), Sum(Actual)/Sum(Budget)))))
+				
+
+Store Map	CH199	Stores by Location	Chart Main Expression	==sum( round (256*pow(2,($(var_zoom)-1)))+( Longitude  *((256*pow(2,$(var_zoom)))/360)) )
+Store Map	CH199	Stores by Location	Chart Main Expression	==sum(((256*pow(2,($(var_zoom)-1)))+((0.5*log((1+(sin((Latitude)*pi()/180)))/(1-(sin((Latitude)*pi()/180)))))*((-256*pow(2,$(var_zoom)))/(2*pi())))))
+Store Map	CH199	Stores by Location	Chart Main Expression	=dual('Store # '&Store & ' : ' &
+num(if(GetSelectedCount(_ShowStores)=1 and Sum(Actual)/Sum(Budget)>=1, Sum(Actual)/1000,
+		if(GetSelectedCount(_Percent)=1 and Floor((Sum(Actual)/Sum(Budget))*100)=_Percent*100,Sum(Actual)/1000,
+			if(GetSelectedCount(_Percent)=0, Sum(Actual)/1000,
+				if(Sum(Actual)/Sum(Budget)>Min(_Percent) and Sum(Actual)/Sum(Budget)<=Max(_Percent), Sum(Actual)/1000))))
+, '$#,##0'),
+if(GetSelectedCount(_ShowStores)=1 and Sum(Actual)/Sum(Budget)>=1, Sum(Actual)/1000,
+		if(GetSelectedCount(_Percent)=1 and Floor((Sum(Actual)/Sum(Budget))*100)=_Percent*100,Sum(Actual)/1000,
+			if(GetSelectedCount(_Percent)=0, Sum(Actual)/1000,
+				if(Sum(Actual)/Sum(Budget)>Min(_Percent) and Sum(Actual)/Sum(Budget)<=Max(_Percent), Sum(Actual)/1000))))
+)
+
+
+	LB179	Store	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+	LB203	District Manager	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+Store Map	LB209	City	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+	LB221	Region	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+Store Map	LB223	Region	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+Store Map	LB224	Store	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+	LB244	Region	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+	LB245	District	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+	LB246	Store	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')
+	LB247	District Manager	Chart Main Expression	=num(sum(Actual)/1000, '$#,##0')

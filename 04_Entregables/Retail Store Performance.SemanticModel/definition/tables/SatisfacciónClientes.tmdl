@@ -1,0 +1,93 @@
+/// Tabla de hechos de satisfacción de clientes. Granularidad: Fecha + Tienda + Medición. ~710K filas.
+table SatisfacciónClientes
+	lineageTag: 0f5df8ff-525c-4461-bd9b-d0c71bf9d248
+
+	/// Puntaje de satisfacción para la medición. Valor entre 0 y 100.
+	column Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c103ad5-c9db-4c5d-99b4-378d602e760f
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = User
+
+	/// Número de respuestas para esta medición. Denominador del score promedio ponderado.
+	column _AnswerCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 227bab1c-be5b-4b1c-a5c2-2b71b7051f94
+		summarizeBy: none
+		sourceColumn: _AnswerCount
+
+		annotation SummarizationSetBy = User
+
+	/// Clave compuesta Fecha_Tienda. Oculta — uso interno de ETL.
+	column DateStoreKey
+		dataType: string
+		isHidden
+		lineageTag: 490f1857-0525-45f9-b789-dc7e7e03bb5c
+		summarizeBy: none
+		sourceColumn: DateStoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha de la encuesta. FK a Calendario. Oculta.
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: c6a4dec9-3224-4282-a6bb-7d515a0a1324
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Identificador de tienda. FK a Tiendas. Oculto.
+	column Store
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fba3c70e-16a0-41bf-aad9-0f7985a3c68f
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = User
+
+	/// Identificador de medición. FK a PreguntasEncuesta. Oculto.
+	column MeasurementID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e5fed2e-0790-4809-9569-2e1c454a7e01
+		summarizeBy: none
+		sourceColumn: MeasurementID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SatisfacciónClientes = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "CustomerSatisfaction.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"Measurement", "Score", "_AnswerCount", "DateStoreKey"}, {"Measurement", "Score", "_AnswerCount", "DateStoreKey"}),
+				    DuplicarClave = Table.DuplicateColumn(ExpandirColumnas, "DateStoreKey", "DateStoreKey - Copy"),
+				    SepararFechaTienda = Table.SplitColumn(DuplicarClave, "DateStoreKey - Copy", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"DateStoreKey - Copy.1", "DateStoreKey - Copy.2"}),
+				    RenombrarColumnas = Table.RenameColumns(SepararFechaTienda,{{"DateStoreKey - Copy.1", "Date"}, {"DateStoreKey - Copy.2", "Store"}}),
+				    TiparFecha = Table.TransformColumnTypes(RenombrarColumnas, {{"Date", type date}}, "en-US"),
+				    TiparColumnas = Table.TransformColumnTypes(TiparFecha,{{"Measurement", type text}, {"Score", Int64.Type}, {"_AnswerCount", Int64.Type}, {"DateStoreKey", type text}, {"Store", Int64.Type}}),
+				    UnirPreguntas = Table.NestedJoin(TiparColumnas, {"Measurement"}, PreguntasEncuesta, {"Measurement"}, "PreguntasEncuesta", JoinKind.LeftOuter),
+				    ExpandirIdMedicion = Table.ExpandTableColumn(UnirPreguntas, "PreguntasEncuesta", {"MeasurementID"}, {"MeasurementID"}),
+				    EliminarMedicion = Table.RemoveColumns(ExpandirIdMedicion,{"Measurement"})
+				in
+				    EliminarMedicion
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

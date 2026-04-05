@@ -1,0 +1,261 @@
+table Medidas
+	lineageTag: dc233308-8662-4875-8520-49995442ac22
+
+	/// Porcentaje de tiendas que están por debajo del presupuesto en el período seleccionado.
+	measure '_% Tiendas bajo presupuesto' = DIVIDE([_Tiendas bajo presupuesto], [_Tiendas con datos])
+		formatString: 0.0%
+		displayFolder: _Auxiliares
+		lineageTag: 9ba6d067-8ee1-401b-9fcb-8717cae300e9
+
+	/// Número de días en el período seleccionado. Auxiliar para cálculo APSD.
+	measure '_Días en período' = COUNTROWS(VALUES(Calendario[Fecha]))
+		formatString: #,##0
+		displayFolder: _Auxiliares
+		lineageTag: ffc1ae1e-d72e-44a1-8ba1-06a0162692b9
+
+	/// Número de tiendas con cumplimiento de presupuesto por debajo del 100%.
+	measure '_Tiendas bajo presupuesto' =
+			COUNTROWS(
+			    FILTER(
+			        ALL(Tiendas[IdTienda]),
+			        [Cumplimiento presupuesto %] < 1
+			    )
+			)
+		formatString: #,##0
+		displayFolder: _Auxiliares
+		lineageTag: a92ddaf9-5c79-44a9-8920-dcc1483008e4
+
+	/// Número de tiendas con datos de ventas en el período seleccionado.
+	measure '_Tiendas con datos' = DISTINCTCOUNT('DesempeñoTiendas'[Store])
+		formatString: #,##0
+		displayFolder: _Auxiliares
+		lineageTag: d9aa7640-2061-4f29-b64e-43da5809abed
+
+	/// Ventas reales del mismo período del año anterior. Moneda USD.
+	measure 'Ventas año anterior' =
+			CALCULATE(
+			    [Ventas totales],
+			    SAMEPERIODLASTYEAR(Calendario[Fecha])
+			)
+		formatString: $#,##0
+		displayFolder: Desempeño\Real
+		lineageTag: 525fb740-bb81-4141-883f-58435d13461f
+
+	/// Total de ventas reales (NOE Actual) para el período y filtros seleccionados. Moneda USD.
+	measure 'Ventas totales' = SUM('DesempeñoTiendas'[Actual])
+		formatString: $#,##0
+		displayFolder: Desempeño\Real
+		lineageTag: d9d87491-7ce8-4e3e-b1e8-2d2e9a5e3c6d
+
+	/// Variación porcentual de ventas vs mismo período del año anterior. Positivo = crecimiento.
+	measure 'Ventas YoY %' =
+			VAR _VentasActual = [Ventas totales]
+			VAR _VentasLY = [Ventas año anterior]
+			RETURN
+			    DIVIDE(_VentasActual - _VentasLY, _VentasLY)
+		formatString: 0.0%
+		displayFolder: Desempeño\Real
+		lineageTag: bfb388d5-f105-4e53-8da6-956a8f1252e2
+
+	/// Ventas acumuladas desde inicio del año fiscal hasta la fecha seleccionada. Moneda USD.
+	measure 'Ventas YTD' = TOTALYTD([Ventas totales], Calendario[Fecha])
+		formatString: $#,##0
+		displayFolder: Desempeño\Real
+		lineageTag: b128e399-eaa7-489e-8234-00b538236097
+
+	/// Porcentaje de ejecución del presupuesto. 100% = en línea, >100% = sobre presupuesto.
+	measure 'Cumplimiento presupuesto %' = DIVIDE([Ventas totales], [Presupuesto])
+		formatString: 0.0%
+		displayFolder: Desempeño\Presupuesto
+		lineageTag: 35d0ba60-afef-4b9f-9a80-e457e5827fcd
+
+	/// Total del presupuesto de ventas para el período y filtros seleccionados. Moneda USD.
+	measure Presupuesto = SUM('DesempeñoTiendas'[Budget])
+		formatString: $#,##0
+		displayFolder: Desempeño\Presupuesto
+		lineageTag: afc144a4-2dca-4f9a-ba98-f16dc4877f5c
+
+	/// Presupuesto acumulado desde inicio del año hasta la fecha seleccionada. Moneda USD.
+	measure 'Presupuesto YTD' = TOTALYTD([Presupuesto], Calendario[Fecha])
+		formatString: $#,##0
+		displayFolder: Desempeño\Presupuesto
+		lineageTag: d55dcd2f-df57-442d-ac50-08561d0289c0
+
+	/// Diferencia absoluta entre ventas reales y presupuesto. Positivo = sobre presupuesto. Moneda USD.
+	measure 'Variación presupuesto' = [Ventas totales] - [Presupuesto]
+		formatString: $#,##0
+		displayFolder: Desempeño\Presupuesto
+		lineageTag: 838f5db9-19a0-4577-a6af-b2b75b430321
+
+	/// Total de ventas de alimentos frescos para el período y filtros seleccionados. Moneda USD.
+	measure 'Ventas frescos' = SUM(VentasFrescos[Sales])
+		formatString: $#,##0
+		displayFolder: Frescos\Ventas
+		lineageTag: 489599c4-0dfd-4b09-91bd-50b752e6ee48
+
+	/// Ventas de alimentos frescos del mismo período del año anterior. Moneda USD.
+	measure 'Ventas frescos LY' =
+			CALCULATE(
+			    [Ventas frescos],
+			    SAMEPERIODLASTYEAR(Calendario[Fecha])
+			)
+		formatString: $#,##0
+		displayFolder: Frescos\Ventas
+		lineageTag: 308871d3-8a94-438a-9ddf-abeca2e035f7
+
+	/// Ventas de frescos filtradas a tiendas comparables (Same Store = Yes). Base del cálculo APSD.
+	measure 'Ventas frescos misma tienda' =
+			CALCULATE(
+			    [Ventas frescos],
+			    VentasFrescos[Same_Store] = "Yes"
+			)
+		formatString: $#,##0
+		displayFolder: Frescos\Ventas
+		lineageTag: 7fc81d27-f4de-48a8-9dc7-f2d750b51248
+
+	/// Variación porcentual de ventas de frescos vs mismo período del año anterior.
+	measure 'Ventas frescos YoY %' =
+			VAR _FrescosActual = [Ventas frescos]
+			VAR _FrescosLY = [Ventas frescos LY]
+			RETURN
+			    DIVIDE(_FrescosActual - _FrescosLY, _FrescosLY)
+		formatString: 0.0%
+		displayFolder: Frescos\Ventas
+		lineageTag: a7c6600f-bf79-42ed-8932-c9ceb118820c
+
+	/// Ventas de alimentos frescos acumuladas desde inicio del año. Moneda USD.
+	measure 'Ventas frescos YTD' = TOTALYTD([Ventas frescos], Calendario[Fecha])
+		formatString: $#,##0
+		displayFolder: Frescos\Ventas
+		lineageTag: 743ee1cb-b145-4797-b448-9c337a3dda94
+
+	/// Average Per Store Per Day de frescos en mismas tiendas. Referencia QlikView: $600/tienda/día. Moneda USD.
+	measure 'APSD frescos' =
+			VAR _VentasSS = [Ventas frescos misma tienda]
+			VAR _Tiendas = DISTINCTCOUNT(VentasFrescos[Store])
+			VAR _Dias = [_Días en período]
+			RETURN
+			    DIVIDE(_VentasSS, _Tiendas * _Dias)
+		formatString: $#,##0.00
+		displayFolder: Frescos\Objetivos
+		lineageTag: 33a5e2b8-dba6-4265-90fe-7f08b1d47bb7
+
+	/// Porcentaje de cumplimiento del objetivo APSD de frescos. 100% = en línea con $600/tienda/día.
+	measure 'APSD vs objetivo %' = DIVIDE([APSD frescos], [Objetivo APSD])
+		formatString: 0.0%
+		displayFolder: Frescos\Objetivos
+		lineageTag: f255f0f0-4c03-40ae-a531-aaa9840777d6
+
+	/// Participación de ventas de frescos sobre el total de ventas de la tienda o selección.
+	measure 'Mix frescos %' = DIVIDE([Ventas frescos], [Ventas totales])
+		formatString: 0.0%
+		displayFolder: Frescos\Objetivos
+		lineageTag: ff4d2c44-e448-4b05-b5a5-3e62a3bc1f4c
+
+	/// Objetivo APSD de frescos: $600 USD por tienda por día. Constante definida en QlikView.
+	measure 'Objetivo APSD' = 600
+		formatString: $#,##0
+		displayFolder: Frescos\Objetivos
+		lineageTag: fe16d1e7-7823-44f2-8cdb-7c06cac4a587
+
+	/// Semáforo de frescos vs objetivo APSD. Verde >= 85% objetivo, Amarillo 70-85%, Rojo < 70%.
+	measure '_Semáforo frescos' =
+			SWITCH(
+			    TRUE(),
+			    [APSD vs objetivo %] >= 0.85, "Verde",
+			    [APSD vs objetivo %] >= 0.70, "Amarillo",
+			    "Rojo"
+			)
+		displayFolder: KPI
+		lineageTag: 173805a4-459d-41a9-8115-50438fde1133
+
+	/// Semáforo de satisfacción de clientes. Verde >= 90%, Amarillo 75-90%, Rojo < 75%. Basado en umbrales QlikView.
+	measure '_Semáforo satisfacción' =
+			SWITCH(
+			    TRUE(),
+			    [Puntaje satisfacción] >= 0.90, "Verde",
+			    [Puntaje satisfacción] >= 0.75, "Amarillo",
+			    "Rojo"
+			)
+		displayFolder: KPI
+		lineageTag: f0d38b2b-3961-43ec-a759-b91afe733d1f
+
+	/// Semáforo de cumplimiento presupuesto. Verde >= 85%, Amarillo 70-85%, Rojo < 70%. Basado en umbrales QlikView.
+	measure '_Semáforo ventas' =
+			SWITCH(
+			    TRUE(),
+			    [Cumplimiento presupuesto %] >= 0.85, "Verde",
+			    [Cumplimiento presupuesto %] >= 0.70, "Amarillo",
+			    "Rojo"
+			)
+		displayFolder: KPI
+		lineageTag: e3773711-ec43-44e2-966f-e1992453abbf
+
+	/// Ranking de tiendas por ventas totales de menor a mayor. Posición 1 = tienda con menos ventas (bottom performer).
+	measure 'Ranking ventas (asc)' =
+			RANKX(
+			    ALL(Tiendas[IdTienda]),
+			    [Ventas totales],
+			    ,
+			    ASC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: Rankings
+		lineageTag: df216abb-26a2-4b59-8d5e-98ecc55a15b7
+
+	/// Ranking de tiendas por ventas totales de mayor a menor. Posición 1 = tienda con más ventas.
+	measure 'Ranking ventas (desc)' =
+			RANKX(
+			    ALL(Tiendas[IdTienda]),
+			    [Ventas totales],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: Rankings
+		lineageTag: 2e017b81-4e98-4c66-80dd-a3aa9f7ce577
+
+	/// Objetivo mensual y YTD de satisfacción de clientes: 85%. Constante definida en QlikView (eGEC_MTH_TARGET).
+	measure 'Objetivo satisfacción' = 0.85
+		formatString: 0.0%
+		displayFolder: Satisfacción\Puntajes
+		lineageTag: c022de38-f203-44dd-b780-2bd2a27cfcfb
+
+	/// Score promedio ponderado de satisfacción de clientes (Score / AnswerCount). Objetivo: 85%. Escala 0-100%.
+	measure 'Puntaje satisfacción' =
+			DIVIDE(
+			    SUM('SatisfacciónClientes'[Score]),
+			    SUM('SatisfacciónClientes'[_AnswerCount])
+			)
+		formatString: 0.0%
+		displayFolder: Satisfacción\Puntajes
+		lineageTag: ff3dcb7f-5268-4a39-8e32-c98a73114000
+
+	/// Porcentaje de cumplimiento del objetivo de satisfacción. 100% = exactamente en objetivo.
+	measure 'Satisfacción vs objetivo %' = DIVIDE([Puntaje satisfacción], [Objetivo satisfacción])
+		formatString: 0.0%
+		displayFolder: Satisfacción\Puntajes
+		lineageTag: 3b26068f-983e-425d-9cf3-68826cbc4d13
+
+	/// Diferencia entre el puntaje de satisfacción real y el objetivo de 85%. Positivo = sobre objetivo.
+	measure 'Variación satisfacción' = [Puntaje satisfacción] - [Objetivo satisfacción]
+		formatString: 0.0%
+		displayFolder: Satisfacción\Puntajes
+		lineageTag: 0a832017-4883-4e42-9066-b7a41fb73503
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

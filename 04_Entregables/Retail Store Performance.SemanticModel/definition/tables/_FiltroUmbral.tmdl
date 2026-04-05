@@ -1,0 +1,30 @@
+/// Tabla técnica de parámetro slicer. Controla si se muestran tiendas con cumplimiento > 100%.
+table _FiltroUmbral
+	lineageTag: c0edb523-460f-4b8e-a08e-c41e672317d1
+
+	/// Valor del slicer: Yes para incluir tiendas sobre el umbral seleccionado.
+	column _MostrarTiendas
+		dataType: string
+		lineageTag: a0e42bf1-eef8-488a-afe2-ecc1d1e40c62
+		summarizeBy: none
+		sourceColumn: _ShowStores
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _FiltroUmbral = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Include100.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"_ShowStores"}, {"_ShowStores"}),
+				    TiparColumnas = Table.TransformColumnTypes(ExpandirColumnas,{{"_ShowStores", type text}})
+				in
+				    TiparColumnas
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,18 @@
+# Power BI
+*.pbix
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Datos fuente (no versionar)
+03_Desarrollo/Datos/
+
+# Archivos temporales de Office
+~$*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.claude/

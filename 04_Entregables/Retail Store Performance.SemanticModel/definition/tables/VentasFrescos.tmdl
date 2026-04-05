@@ -1,0 +1,91 @@
+/// Tabla de hechos de ventas de alimentos frescos. Granularidad: Fecha + Tienda + Categoría. ~113K filas.
+table VentasFrescos
+	lineageTag: 05cc223c-8d53-4671-a36f-0716afe77784
+
+	/// Ventas de alimentos frescos en USD.
+	column Sales
+		dataType: decimal
+		formatString: $#,##0
+		lineageTag: c42b6cca-8ed3-4e23-b5cc-062d8698ca31
+		summarizeBy: none
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CL"}
+
+	/// Identificador de categoría de producto. FK a Categorías. Oculto.
+	column CategoryID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7e271ff1-e310-4774-a5ac-ce3db6dfe5d8
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clave compuesta Fecha_Tienda. Oculta — uso interno de ETL.
+	column DateStoreKey
+		dataType: string
+		isHidden
+		lineageTag: 26e23bab-4639-4d64-b6fe-4b3d21bab2eb
+		summarizeBy: none
+		sourceColumn: DateStoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Indicador de misma tienda comparable (Yes/No). Usado para análisis APSD comparables.
+	column Same_Store
+		dataType: string
+		lineageTag: d412d002-383c-479b-a6cf-00532baf8ba5
+		summarizeBy: none
+		sourceColumn: Same_Store
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha de la venta. FK a Calendario. Oculta.
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: d07b7660-3132-40c9-89a4-042eb0d1194a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Identificador de tienda. FK a Tiendas. Oculto.
+	column Store
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbc301d8-0aa9-4721-87b7-fd5802276488
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = User
+
+	partition VentasFrescos = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("D:\ProyectosGIT\PowerPlatform\demos\PowerBI\Retail Store Performance\03_Desarrollo\Datos"),
+				    FiltrarCSV = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "FreshFoodSales.csv")),
+				    CargarContenido = Table.AddColumn(FiltrarCSV, "Table", each fnLoad_csv([Content])),
+				    SeleccionarTabla = Table.SelectColumns(CargarContenido,{"Table"}),
+				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"SS_Key", "Sales", "CategoryID", "DateStoreKey", "Same_Store"}, {"SS_Key", "Sales", "CategoryID", "DateStoreKey", "Same_Store"}),
+				    EliminarClave = Table.RemoveColumns(ExpandirColumnas,{"SS_Key"}),
+				    DuplicarClave = Table.DuplicateColumn(EliminarClave, "DateStoreKey", "DateStoreKeyCopy"),
+				    SepararFechaTienda = Table.SplitColumn(DuplicarClave, "DateStoreKeyCopy", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"Date", "Store"}),
+				    TiparFecha = Table.TransformColumnTypes(SepararFechaTienda, {{"Date", type date}}, "en-US"),
+				    TiparColumnas = Table.TransformColumnTypes(TiparFecha,{{"Sales", Currency.Type}, {"CategoryID", Int64.Type}, {"DateStoreKey", type text}, {"Same_Store", type text}, {"Store", Int64.Type}})
+				in
+				    TiparColumnas
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

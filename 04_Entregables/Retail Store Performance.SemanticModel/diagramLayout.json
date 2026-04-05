@@ -1,0 +1,174 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 144.0014895119684,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 465.14235372321946,
+            "y": 0
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "ad6c5054-758e-4636-92f5-1a81444ea37e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 3.5749497275693152
+          },
+          "nodeIndex": "Categorías",
+          "nodeLineageTag": "3580b559-f41c-443a-adbf-620e04cd8566",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 444.03872437357631,
+            "y": 470.70171412996012
+          },
+          "nodeIndex": "Tiendas",
+          "nodeLineageTag": "918eda59-8c51-48d4-b510-c30a09a0d11e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1091.8385330184874,
+            "y": 53.665996367590907
+          },
+          "nodeIndex": "PreguntasEncuesta",
+          "nodeLineageTag": "f4e8469e-6c43-4aa7-a99e-0f0780e19653",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 899.85764627678077,
+            "y": 209.5352101707455
+          },
+          "nodeIndex": "SatisfacciónClientes",
+          "nodeLineageTag": "0f5df8ff-525c-4461-bd9b-d0c71bf9d248",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5,
+          "expandedHeight": 224
+        },
+        {
+          "location": {
+            "x": 221.63179164545906,
+            "y": 211.36820835454094
+          },
+          "nodeIndex": "VentasFrescos",
+          "nodeLineageTag": "05cc223c-8d53-4671-a36f-0716afe77784",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6,
+          "expandedHeight": 224
+        },
+        {
+          "location": {
+            "x": 604.89080243977764,
+            "y": 212.68218645439597
+          },
+          "nodeIndex": "DesempeñoTiendas",
+          "nodeLineageTag": "5ea88d59-8e38-4f92-b06a-82db81a9ffe4",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7,
+          "expandedHeight": 176
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 437.06077192865337
+          },
+          "nodeIndex": "_FiltroUmbral",
+          "nodeLineageTag": "c0edb523-460f-4b8e-a08e-c41e672317d1",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 8,
+          "expandedHeight": 104
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 518.18914115497262
+          },
+          "nodeIndex": "_Porcentaje",
+          "nodeLineageTag": "0027d4a3-f5d2-4e7b-bb81-c6d34bfc9853",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 9,
+          "expandedHeight": 104
+        },
+        {
+          "location": {
+            "x": 1143.5678007429608,
+            "y": 426.09793855067841
+          },
+          "nodeIndex": "UbicacionesGeográficas",
+          "nodeLineageTag": "b8d31206-3723-4483-a77c-5f28301d3408",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 11,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 724.840531924555,
+            "y": 656.80445491048
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "dc233308-8662-4875-8520-49995442ac22",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 10
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 86.804657662663175,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

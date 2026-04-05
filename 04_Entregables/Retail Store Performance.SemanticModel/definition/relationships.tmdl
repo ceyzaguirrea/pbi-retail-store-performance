@@ -1,0 +1,37 @@
+relationship AutoDetected_f2b720dc-b136-4e39-a9d7-59debf262832
+	fromColumn: VentasFrescos.CategoryID
+	toColumn: Categorías.IdCategoría
+
+relationship AutoDetected_f2b5e4ca-d45a-4788-8b73-4bfe6010cc6b
+	fromColumn: SatisfacciónClientes.MeasurementID
+	toColumn: PreguntasEncuesta.IdMedición
+
+relationship 459715d2-878a-e436-b715-1f294fd9d89f
+	fromColumn: DesempeñoTiendas.Date
+	toColumn: Calendario.Fecha
+
+relationship 5e955b18-e988-a965-9d1e-04abb7fd8cb6
+	fromColumn: DesempeñoTiendas.Store
+	toColumn: Tiendas.IdTienda
+
+relationship e338155b-501f-6feb-43d6-d860ff39370a
+	fromColumn: VentasFrescos.Date
+	toColumn: Calendario.Fecha
+
+relationship c60976a6-599d-056b-ce50-000f36b06403
+	fromColumn: VentasFrescos.Store
+	toColumn: Tiendas.IdTienda
+
+relationship d80ad5c6-298e-e8ec-db3a-575c40225573
+	fromColumn: SatisfacciónClientes.Date
+	toColumn: Calendario.Fecha
+
+relationship 88afa477-86ac-5be2-8139-d304e9bba305
+	fromColumn: SatisfacciónClientes.Store
+	toColumn: Tiendas.IdTienda
+
+relationship 9cdf1e41-c922-516a-7cf9-5801b90a9efd
+	toCardinality: many
+	fromColumn: Tiendas.ClaveGeo
+	toColumn: UbicacionesGeográficas.ClaveGeo
+

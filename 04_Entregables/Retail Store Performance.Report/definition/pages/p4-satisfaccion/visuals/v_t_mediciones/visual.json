@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "44dd000000000006",
+  "position": { "x": 570, "y": 304, "z": 0, "height": 406, "width": 694, "tabOrder": 6000 },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "PreguntasEncuesta" } }, "Property": "FocoEvaluación" } },
+              "queryRef": "PreguntasEncuesta.FocoEvaluación",
+              "nativeQueryRef": "FocoEvaluación"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "PreguntasEncuesta" } }, "Property": "Área" } },
+              "queryRef": "PreguntasEncuesta.Área",
+              "nativeQueryRef": "Área"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "PreguntasEncuesta" } }, "Property": "Medición" } },
+              "queryRef": "PreguntasEncuesta.Medición",
+              "nativeQueryRef": "Medición"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Medidas" } }, "Property": "Puntaje satisfacción" } },
+              "queryRef": "Medidas.Puntaje satisfacción",
+              "nativeQueryRef": "Puntaje satisfacción"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Medidas" } }, "Property": "Variación satisfacción" } },
+              "queryRef": "Medidas.Variación satisfacción",
+              "nativeQueryRef": "Variación satisfacción"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

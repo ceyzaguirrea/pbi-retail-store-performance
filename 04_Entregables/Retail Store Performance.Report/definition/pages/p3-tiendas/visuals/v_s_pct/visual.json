@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "33cc000000000004",
+  "position": { "x": 646, "y": 10, "z": 0, "height": 44, "width": 260, "tabOrder": 4000 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Field": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "_Porcentaje" } }, "Property": "_Porcentaje" } },
+              "queryRef": "_Porcentaje._Porcentaje",
+              "nativeQueryRef": "_Porcentaje"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

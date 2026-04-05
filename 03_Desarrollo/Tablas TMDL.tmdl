@@ -1,0 +1,700 @@
+createOrReplace
+
+	table DimCategory
+		lineageTag: 3580b559-f41c-443a-adbf-620e04cd8566
+
+		column CategoryID
+			dataType: int64
+			formatString: 0
+			lineageTag: 330d29f7-1346-4741-85f8-45bfd3f1567d
+			summarizeBy: none
+			sourceColumn: CategoryID
+
+			annotation SummarizationSetBy = Automatic
+
+		column Category
+			dataType: string
+			lineageTag: 05f7e2a2-448b-4832-ac50-578c3619e132
+			summarizeBy: none
+			sourceColumn: Category
+
+			annotation SummarizationSetBy = Automatic
+
+		partition DimCategory = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Category.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"CategoryID", "Category"}, {"CategoryID", "Category"}),
+					    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table",{{"CategoryID", Int64.Type}, {"Category", type text}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table DimDate
+		lineageTag: ad6c5054-758e-4636-92f5-1a81444ea37e
+
+		column Fecha
+			dataType: dateTime
+			formatString: Long Date
+			lineageTag: e9026855-5281-401f-9652-1fb3bc31d328
+			summarizeBy: none
+			sourceColumn: Fecha
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		column Año
+			dataType: int64
+			formatString: 0
+			lineageTag: 5b99699c-b104-409f-bb0b-c533ab24dc4c
+			summarizeBy: sum
+			sourceColumn: Año
+
+			annotation SummarizationSetBy = Automatic
+
+		column Trimestre
+			dataType: int64
+			formatString: 0
+			lineageTag: 710996de-0da6-489c-9cad-c86f381b6ed4
+			summarizeBy: sum
+			sourceColumn: Trimestre
+
+			annotation SummarizationSetBy = Automatic
+
+		column NombreTrimestre
+			dataType: string
+			lineageTag: cc2a88de-d119-422d-802f-5d13358d84a6
+			summarizeBy: none
+			sourceColumn: NombreTrimestre
+
+			annotation SummarizationSetBy = Automatic
+
+		column Mes
+			dataType: int64
+			formatString: 0
+			lineageTag: 27ef1f5f-aa08-48fa-895e-5e60cea10ba4
+			summarizeBy: sum
+			sourceColumn: Mes
+
+			annotation SummarizationSetBy = Automatic
+
+		column NombreMes
+			dataType: string
+			lineageTag: f1f5bd35-bf5b-400e-af9b-cb8f6a360145
+			summarizeBy: none
+			sourceColumn: NombreMes
+
+			annotation SummarizationSetBy = Automatic
+
+		column MesCorto
+			dataType: string
+			lineageTag: 8231f4a4-0133-458f-b89c-9c2eb12e1a09
+			summarizeBy: none
+			sourceColumn: MesCorto
+
+			annotation SummarizationSetBy = Automatic
+
+		column AñoMes
+			dataType: int64
+			formatString: 0
+			lineageTag: 538c97a7-d256-413b-8162-33bbf8c428fc
+			summarizeBy: sum
+			sourceColumn: AñoMes
+
+			annotation SummarizationSetBy = Automatic
+
+		partition DimDate = m
+			mode: import
+			source =
+					let
+						FechaInicio     = #date(2013, 1, 1),
+						FechaFin        = #date(2014, 12, 31),
+						NDias           = Duration.Days(FechaFin - FechaInicio) + 1,
+						ListaFechas     = List.Transform(
+					                      List.Numbers(0, NDias),
+					                      each Date.AddDays(FechaInicio, _)
+					                  ),
+						Tabla           = Table.FromList(ListaFechas, Splitter.SplitByNothing(), {"Fecha"}),
+					TipoFecha       = Table.TransformColumnTypes(Tabla, {{"Fecha", type date}}),
+					AgregarAnio     = Table.AddColumn(TipoFecha,       "Año",             each Date.Year([Fecha]),                                          Int64.Type),
+					AgregarTrim     = Table.AddColumn(AgregarAnio,     "Trimestre",       each Date.QuarterOfYear([Fecha]),                                 Int64.Type),
+					AgregarNomTrim  = Table.AddColumn(AgregarTrim,     "NombreTrimestre", each "Q" & Text.From(Date.QuarterOfYear([Fecha])) & " " & Text.From(Date.Year([Fecha])), type text),
+					AgregarMes      = Table.AddColumn(AgregarNomTrim,  "Mes",             each Date.Month([Fecha]),                                         Int64.Type),
+					AgregarNomMes   = Table.AddColumn(AgregarMes,      "NombreMes",       each Date.ToText([Fecha], "MMMM", "es-CL"),                      type text),
+					AgregarMesCorto = Table.AddColumn(AgregarNomMes,   "MesCorto",        each Date.ToText([Fecha], "MMM", "es-CL"),                       type text),
+					AgregarAnioMes  = Table.AddColumn(AgregarMesCorto, "AñoMes",          each Date.Year([Fecha]) * 100 + Date.Month([Fecha]),              Int64.Type)
+					in
+						AgregarAnioMes
+
+		changedProperty = Name
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table DimStore
+		lineageTag: 918eda59-8c51-48d4-b510-c30a09a0d11e
+
+		column Store
+			dataType: int64
+			formatString: 0
+			lineageTag: 2c195e76-92f1-419c-98c4-035e8211062f
+			summarizeBy: none
+			sourceColumn: Store
+
+			annotation SummarizationSetBy = User
+
+		column 'Store Type'
+			dataType: string
+			lineageTag: 204c5a2d-d10c-4fce-9e42-16a9a9a8a766
+			summarizeBy: none
+			sourceColumn: Store Type
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'District Manager Name'
+			dataType: string
+			lineageTag: ee0450c8-0eec-43f9-8d60-9da035d44568
+			summarizeBy: none
+			sourceColumn: District Manager Name
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'District Name'
+			dataType: string
+			lineageTag: 6bce7263-f3a1-452b-906e-8554ce61ae56
+			summarizeBy: none
+			sourceColumn: District Name
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Region Market'
+			dataType: string
+			lineageTag: abb8d9a2-8e4e-4068-83ba-5a529844af2c
+			summarizeBy: none
+			sourceColumn: Region Market
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Region Market Manager'
+			dataType: string
+			lineageTag: 605a1451-0c02-4f2c-9e04-3377dae3622d
+			summarizeBy: none
+			sourceColumn: Region Market Manager
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Region Store Manager Name'
+			dataType: string
+			lineageTag: ba269755-1356-4276-a3e6-90d3b65f7532
+			summarizeBy: none
+			sourceColumn: Region Store Manager Name
+
+			annotation SummarizationSetBy = Automatic
+
+		column Country
+			dataType: string
+			lineageTag: 1153d476-980f-42f9-9876-68905094463f
+			summarizeBy: none
+			sourceColumn: Country
+
+			annotation SummarizationSetBy = Automatic
+
+		column City
+			dataType: string
+			lineageTag: 53ff4de6-a953-43a3-8a77-d5c2b07bf786
+			summarizeBy: none
+			sourceColumn: City
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Post Code'
+			dataType: string
+			lineageTag: 2bcc3d93-f9ab-44a7-95ba-7ad45edc42aa
+			summarizeBy: none
+			sourceColumn: Post Code
+
+			annotation SummarizationSetBy = Automatic
+
+		column GeoCodeKey
+			dataType: string
+			lineageTag: 2c8480d8-8a7e-4585-bc67-23c07f2bf03c
+			summarizeBy: none
+			sourceColumn: GeoCodeKey
+
+			annotation SummarizationSetBy = Automatic
+
+		partition DimStore = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Stores.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"Store", "Store Type", "District Manager Name", "District Name", "Region Market", "Region Market Manager", "Region Store Manager Name"}, {"Store", "Store Type", "District Manager Name", "District Name", "Region Market", "Region Market Manager", "Region Store Manager Name"}),
+					    #"Merged Queries" = Table.NestedJoin(#"Expanded Table", {"Store"}, StoreLocations, {"Store"}, "StoreLocations", JoinKind.LeftOuter),
+					    #"Expanded StoreLocations" = Table.ExpandTableColumn(#"Merged Queries", "StoreLocations", {"Country", "City", "Post Code", "GeoCodeKey"}, {"Country", "City", "Post Code", "GeoCodeKey"}),
+					    #"Changed Type" = Table.TransformColumnTypes(#"Expanded StoreLocations",{{"Store", Int64.Type}, {"Store Type", type text}, {"District Manager Name", type text}, {"District Name", type text}, {"Region Market", type text}, {"Region Market Manager", type text}, {"Region Store Manager Name", type text}, {"Country", type text}, {"City", type text}, {"Post Code", type text}, {"GeoCodeKey", type text}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table DimSurveyQuestion
+		lineageTag: f4e8469e-6c43-4aa7-a99e-0f0780e19653
+
+		column Measurement
+			dataType: string
+			lineageTag: d15cfd70-6f66-4a0a-a559-1eab0e403432
+			summarizeBy: none
+			sourceColumn: Measurement
+
+			annotation SummarizationSetBy = Automatic
+
+		column Focus
+			dataType: string
+			lineageTag: 341462a0-f4ca-47bc-9efa-bf4798a03e71
+			summarizeBy: none
+			sourceColumn: Focus
+
+			annotation SummarizationSetBy = Automatic
+
+		column Area
+			dataType: string
+			lineageTag: 8f8f6415-6b06-4667-9fb1-fe9b674596fc
+			summarizeBy: none
+			sourceColumn: Area
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Focus Sort'
+			dataType: int64
+			formatString: 0
+			lineageTag: 3c5c98b1-50f8-4186-90f4-fbe6fbfdc9fb
+			summarizeBy: none
+			sourceColumn: Focus Sort
+
+			annotation SummarizationSetBy = Automatic
+
+		column MeasurementID
+			dataType: int64
+			formatString: 0
+			lineageTag: c6ce9655-981b-4d4d-b70d-6bab09f1c8da
+			summarizeBy: none
+			sourceColumn: MeasurementID
+
+			annotation SummarizationSetBy = Automatic
+
+		partition DimSurveyQuestion = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "SurveyCategory.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"Measurement", "Focus", "Area", "Focus Sort"}, {"Measurement", "Focus", "Area", "Focus Sort"}),
+					    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table",{{"Measurement", type text}, {"Focus", type text}, {"Area", type text}, {"Focus Sort", Int64.Type}}),
+					    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "MeasurementID", 1, 1, Int64.Type)
+					in
+					    #"Added Index"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table FactCustomerSatisfaction
+		lineageTag: 0f5df8ff-525c-4461-bd9b-d0c71bf9d248
+
+		column Score
+			dataType: int64
+			formatString: 0
+			lineageTag: 1c103ad5-c9db-4c5d-99b4-378d602e760f
+			summarizeBy: none
+			sourceColumn: Score
+
+			annotation SummarizationSetBy = User
+
+		column _AnswerCount
+			dataType: int64
+			formatString: 0
+			lineageTag: 227bab1c-be5b-4b1c-a5c2-2b71b7051f94
+			summarizeBy: none
+			sourceColumn: _AnswerCount
+
+			annotation SummarizationSetBy = User
+
+		column DateStoreKey
+			dataType: string
+			lineageTag: 490f1857-0525-45f9-b789-dc7e7e03bb5c
+			summarizeBy: none
+			sourceColumn: DateStoreKey
+
+			annotation SummarizationSetBy = Automatic
+
+		column Date
+			dataType: dateTime
+			formatString: Long Date
+			lineageTag: c6a4dec9-3224-4282-a6bb-7d515a0a1324
+			summarizeBy: none
+			sourceColumn: Date
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		column Store
+			dataType: int64
+			formatString: 0
+			lineageTag: fba3c70e-16a0-41bf-aad9-0f7985a3c68f
+			summarizeBy: none
+			sourceColumn: Store
+
+			annotation SummarizationSetBy = User
+
+		column MeasurementID
+			dataType: int64
+			formatString: 0
+			lineageTag: 2e5fed2e-0790-4809-9569-2e1c454a7e01
+			summarizeBy: none
+			sourceColumn: MeasurementID
+
+			annotation SummarizationSetBy = Automatic
+
+		partition FactCustomerSatisfaction = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "CustomerSatisfaction.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"Measurement", "Score", "_AnswerCount", "DateStoreKey"}, {"Measurement", "Score", "_AnswerCount", "DateStoreKey"}),
+					    #"Duplicated Column" = Table.DuplicateColumn(#"Expanded Table", "DateStoreKey", "DateStoreKey - Copy"),
+					    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "DateStoreKey - Copy", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"DateStoreKey - Copy.1", "DateStoreKey - Copy.2"}),
+					    RenamedColumns = Table.RenameColumns(#"Split Column by Delimiter",{{"DateStoreKey - Copy.1", "Date"}, {"DateStoreKey - Copy.2", "Store"}}),
+					    TransformDate = Table.TransformColumnTypes(
+					    RenamedColumns,
+					    {{"Date", type date}},
+					    "en-US"
+					),
+					    #"Changed Type" = Table.TransformColumnTypes(TransformDate,{{"Measurement", type text}, {"Score", Int64.Type}, {"_AnswerCount", Int64.Type}, {"DateStoreKey", type text}, {"Store", Int64.Type}}),
+					    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Measurement"}, DimSurveyQuestion, {"Measurement"}, "DimSurveyCategory", JoinKind.LeftOuter),
+					    #"Expanded DimSurveyCategory" = Table.ExpandTableColumn(#"Merged Queries", "DimSurveyCategory", {"MeasurementID"}, {"MeasurementID"}),
+					    #"Removed Columns" = Table.RemoveColumns(#"Expanded DimSurveyCategory",{"Measurement"})
+					in
+					    #"Removed Columns"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table FactFreshFoodSales
+		lineageTag: 05cc223c-8d53-4671-a36f-0716afe77784
+
+		column Sales
+			dataType: decimal
+			formatString: \$#,0.###############;\$-#,0.###############;\$#,0.###############
+			lineageTag: c42b6cca-8ed3-4e23-b5cc-062d8698ca31
+			summarizeBy: none
+			sourceColumn: Sales
+
+			annotation SummarizationSetBy = User
+
+			annotation PBI_FormatHint = {"currencyCulture":"es-CL"}
+
+		column CategoryID
+			dataType: int64
+			formatString: 0
+			lineageTag: 7e271ff1-e310-4774-a5ac-ce3db6dfe5d8
+			summarizeBy: none
+			sourceColumn: CategoryID
+
+			annotation SummarizationSetBy = Automatic
+
+		column DateStoreKey
+			dataType: string
+			lineageTag: 26e23bab-4639-4d64-b6fe-4b3d21bab2eb
+			summarizeBy: none
+			sourceColumn: DateStoreKey
+
+			annotation SummarizationSetBy = Automatic
+
+		column Same_Store
+			dataType: string
+			lineageTag: d412d002-383c-479b-a6cf-00532baf8ba5
+			summarizeBy: none
+			sourceColumn: Same_Store
+
+			annotation SummarizationSetBy = Automatic
+
+		column Date
+			dataType: dateTime
+			formatString: Long Date
+			lineageTag: d07b7660-3132-40c9-89a4-042eb0d1194a
+			summarizeBy: none
+			sourceColumn: Date
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		column Store
+			dataType: int64
+			formatString: 0
+			lineageTag: cbc301d8-0aa9-4721-87b7-fd5802276488
+			summarizeBy: none
+			sourceColumn: Store
+
+			annotation SummarizationSetBy = User
+
+		partition FactFreshFoodSales = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "FreshFoodSales.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"SS_Key", "Sales", "CategoryID", "DateStoreKey", "Same_Store"}, {"SS_Key", "Sales", "CategoryID", "DateStoreKey", "Same_Store"}),
+					    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table",{"SS_Key"}),
+					    #"Duplicated Column" = Table.DuplicateColumn(#"Removed Columns", "DateStoreKey", "DateStoreKeyCopy"),
+					    SplitColumn = Table.SplitColumn(#"Duplicated Column", "DateStoreKeyCopy", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"Date", "Store"}),
+					    TransformDate = Table.TransformColumnTypes(
+					    SplitColumn,
+					    {{"Date", type date}},
+					    "en-US"
+					),
+					    #"Changed Type" = Table.TransformColumnTypes(TransformDate,{{"Sales", Currency.Type}, {"CategoryID", Int64.Type}, {"DateStoreKey", type text}, {"Same_Store", type text}, {"Store", Int64.Type}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table FactStorePerformance
+		lineageTag: 5ea88d59-8e38-4f92-b06a-82db81a9ffe4
+
+		column Actual
+			dataType: decimal
+			formatString: \$#,0.###############;\$-#,0.###############;\$#,0.###############
+			lineageTag: f609635c-ae01-41c1-9135-d4c24e95e525
+			summarizeBy: none
+			sourceColumn: Actual
+
+			annotation SummarizationSetBy = User
+
+			annotation PBI_FormatHint = {"currencyCulture":"es-CL"}
+
+		column Date
+			dataType: dateTime
+			formatString: Long Date
+			lineageTag: e3870f24-5134-4a08-9aa5-c0a7c0940396
+			summarizeBy: none
+			sourceColumn: Date
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		column Store
+			dataType: int64
+			formatString: 0
+			lineageTag: eaef2840-15bf-4ad2-a7f0-dd722bf8f289
+			summarizeBy: none
+			sourceColumn: Store
+
+			annotation SummarizationSetBy = User
+
+		column Budget
+			dataType: decimal
+			formatString: \$#,0.###############;\$-#,0.###############;\$#,0.###############
+			lineageTag: f1333ef7-1224-4181-82c3-4a7aa9f960f9
+			summarizeBy: none
+			sourceColumn: Budget
+
+			annotation SummarizationSetBy = User
+
+			annotation PBI_FormatHint = {"currencyCulture":"es-CL"}
+
+		partition FactStorePerformance = m
+			mode: import
+			source =
+					let
+					    Source = Table.NestedJoin(Earnings, {"DateStoreKey"}, EarningsBudget, {"DateStoreKey"}, "EarningsBudget", JoinKind.LeftOuter),
+					    #"Expanded EarningsBudget" = Table.ExpandTableColumn(Source, "EarningsBudget", {"Budget"}, {"Budget"}),
+					    SplitColumn = Table.SplitColumn(#"Expanded EarningsBudget", "DateStoreKey", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"Date", "Store"}),
+					    TransformDate = Table.TransformColumnTypes(
+					    SplitColumn,
+					    {{"Date", type date}},
+					    "en-US"
+					),
+					    #"Changed Type" = Table.TransformColumnTypes(TransformDate,{{"Actual", Currency.Type}, {"Store", Int64.Type}, {"Budget", Currency.Type}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table Include100
+		lineageTag: c0edb523-460f-4b8e-a08e-c41e672317d1
+
+		column _ShowStores
+			dataType: string
+			lineageTag: a0e42bf1-eef8-488a-afe2-ecc1d1e40c62
+			summarizeBy: none
+			sourceColumn: _ShowStores
+
+			annotation SummarizationSetBy = Automatic
+
+		partition Include100 = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Include100.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    #"Removed Other Columns" = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(#"Removed Other Columns", "Table", {"_ShowStores"}, {"_ShowStores"}),
+					    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table",{{"_ShowStores", type text}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table Percent
+		lineageTag: 0027d4a3-f5d2-4e7b-bb81-c6d34bfc9853
+
+		column _Percent
+			dataType: double
+			lineageTag: c45647d4-aa67-4d6b-8b8d-751a64e721ff
+			summarizeBy: none
+			sourceColumn: _Percent
+
+			annotation SummarizationSetBy = User
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		partition Percent = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "Percent.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    #"Removed Other Columns" = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(#"Removed Other Columns", "Table", {"_Percent"}, {"_Percent"}),
+					    #"Replaced Value" = Table.ReplaceValue(#"Expanded Table",".",",",Replacer.ReplaceText,{"_Percent"}),
+					    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"_Percent", type number}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
+	table StoreGeoLocations
+		lineageTag: b8d31206-3723-4483-a77c-5f28301d3408
+
+		column 'Country Code'
+			dataType: string
+			lineageTag: a6031636-ce03-491a-8600-fb4251c71208
+			summarizeBy: none
+			sourceColumn: Country Code
+
+			annotation SummarizationSetBy = Automatic
+
+		column GeoCodeKey
+			dataType: string
+			lineageTag: 449e381e-de98-4ceb-ab31-7ccc70c7629e
+			summarizeBy: none
+			sourceColumn: GeoCodeKey
+
+			annotation SummarizationSetBy = Automatic
+
+		column State
+			dataType: string
+			lineageTag: fb766c09-cf42-468f-b26a-a91cbe3e726a
+			summarizeBy: none
+			sourceColumn: State
+
+			annotation SummarizationSetBy = Automatic
+
+		column County
+			dataType: string
+			lineageTag: 4404c013-80a3-4fe4-98ed-3c7da00aa387
+			summarizeBy: none
+			sourceColumn: County
+
+			annotation SummarizationSetBy = Automatic
+
+		column Latitude
+			dataType: double
+			lineageTag: d90eb792-ca09-42f4-bd17-98a9dba06173
+			summarizeBy: sum
+			sourceColumn: Latitude
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column Longitude
+			dataType: double
+			lineageTag: ccf089e6-6ed3-4263-8eb5-524a558e384f
+			summarizeBy: sum
+			sourceColumn: Longitude
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column Accuracy
+			dataType: int64
+			formatString: 0
+			lineageTag: 533180c7-db92-4c0b-aaa5-3ba07692258a
+			summarizeBy: sum
+			sourceColumn: Accuracy
+
+			annotation SummarizationSetBy = Automatic
+
+		column Coordinates
+			dataType: string
+			lineageTag: ea423b74-418e-4d31-be88-df103f6d5fb9
+			summarizeBy: none
+			sourceColumn: Coordinates
+
+			annotation SummarizationSetBy = Automatic
+
+		partition StoreGeoLocations = m
+			mode: import
+			source =
+					let
+					    Source = Folder.Files(prmOrigenDatos & "Retail Store Performance"),
+					    FilteredRows = Table.SelectRows(Source, each ([Extension] = ".csv") and ([Name] = "StoreGeoLocations.csv")),
+					    TransformtoTable = Table.AddColumn(FilteredRows, "Table", each fnLoad_csv([Content])),
+					    SelectTable = Table.SelectColumns(TransformtoTable,{"Table"}),
+					    #"Expanded Table" = Table.ExpandTableColumn(SelectTable, "Table", {"Country Code", "GeoCodeKey", "State", "County", "Latitude", "Longitude", "Accuracy", "Coordinates"}, {"Country Code", "GeoCodeKey", "State", "County", "Latitude", "Longitude", "Accuracy", "Coordinates"}),
+					    #"Replaced Value" = Table.ReplaceValue(#"Expanded Table",".",",",Replacer.ReplaceText,{"Latitude", "Longitude", "Coordinates"}),
+					    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Country Code", type text}, {"GeoCodeKey", type text}, {"State", type text}, {"County", type text}, {"Latitude", type number}, {"Longitude", type number}, {"Accuracy", Int64.Type}, {"Coordinates", type text}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
