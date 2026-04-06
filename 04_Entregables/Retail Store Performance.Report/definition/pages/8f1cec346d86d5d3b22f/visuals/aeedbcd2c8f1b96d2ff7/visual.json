@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "aeedbcd2c8f1b96d2ff7",
+  "position": {
+    "x": 986.28281117696872,
+    "y": 56.35901778154107,
+    "z": 1,
+    "height": 75.86790855207451,
+    "width": 293.71718882303134
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VentasFrescos"
+                    }
+                  },
+                  "Property": "Same_Store"
+                }
+              },
+              "queryRef": "VentasFrescos.Same_Store",
+              "nativeQueryRef": "Same_Store"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "VentasFrescos"
+                  }
+                },
+                "Property": "Same_Store"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

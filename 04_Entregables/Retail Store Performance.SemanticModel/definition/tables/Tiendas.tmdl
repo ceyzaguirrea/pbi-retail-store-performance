@@ -45,6 +45,7 @@ table Tiendas
 		lineageTag: abb8d9a2-8e4e-4068-83ba-5a529844af2c
 		summarizeBy: none
 		sourceColumn: Region Market
+		sortByColumn: OrdenRegion
 
 		annotation SummarizationSetBy = Automatic
 
@@ -96,12 +97,24 @@ table Tiendas
 	/// Clave de geocodificación. FK a UbicacionesGeográficas. Oculta.
 	column ClaveGeo
 		dataType: string
-		isHidden
 		lineageTag: 2c8480d8-8a7e-4585-bc67-23c07f2bf03c
 		summarizeBy: none
 		sourceColumn: GeoCodeKey
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+	/// Orden de visualización para región de mercado. 1=USA, 2=Nordic, 3=Japan, 4=UK, 5=Germany, 6=Spain, 99=otros. Oculta.
+	column OrdenRegion
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dbc30000-2026-4001-8003-000000000001
+		summarizeBy: none
+		sourceColumn: OrdenRegion
+
+		annotation SummarizationSetBy = User
 
 	partition Tiendas = m
 		mode: import
@@ -114,9 +127,10 @@ table Tiendas
 				    ExpandirColumnas = Table.ExpandTableColumn(SeleccionarTabla, "Table", {"Store", "Store Type", "District Manager Name", "District Name", "Region Market", "Region Market Manager", "Region Store Manager Name"}, {"Store", "Store Type", "District Manager Name", "District Name", "Region Market", "Region Market Manager", "Region Store Manager Name"}),
 				    UnirLocalizaciones = Table.NestedJoin(ExpandirColumnas, {"Store"}, StoreLocations, {"Store"}, "StoreLocations", JoinKind.LeftOuter),
 				    ExpandirLocalizaciones = Table.ExpandTableColumn(UnirLocalizaciones, "StoreLocations", {"Country", "City", "Post Code", "GeoCodeKey"}, {"Country", "City", "Post Code", "GeoCodeKey"}),
-				    TiparColumnas = Table.TransformColumnTypes(ExpandirLocalizaciones,{{"Store", Int64.Type}, {"Store Type", type text}, {"District Manager Name", type text}, {"District Name", type text}, {"Region Market", type text}, {"Region Market Manager", type text}, {"Region Store Manager Name", type text}, {"Country", type text}, {"City", type text}, {"Post Code", type text}, {"GeoCodeKey", type text}})
+				    TiparColumnas = Table.TransformColumnTypes(ExpandirLocalizaciones,{{"Store", Int64.Type}, {"Store Type", type text}, {"District Manager Name", type text}, {"District Name", type text}, {"Region Market", type text}, {"Region Market Manager", type text}, {"Region Store Manager Name", type text}, {"Country", type text}, {"City", type text}, {"Post Code", type text}, {"GeoCodeKey", type text}}),
+				    AgregarOrdenRegion = Table.AddColumn(TiparColumnas, "OrdenRegion", each if [#"Region Market"] = "USA" then 1 else if [#"Region Market"] = "Nordic" then 2 else if [#"Region Market"] = "Japan" then 3 else if [#"Region Market"] = "UK" then 4 else if [#"Region Market"] = "Germany" then 5 else if [#"Region Market"] = "Spain" then 6 else 99, Int64.Type)
 				in
-				    TiparColumnas
+				    AgregarOrdenRegion
 
 	annotation PBI_NavigationStepName = Navigation
 

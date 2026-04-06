@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "90efed95e5da6a4d3819",
   "position": {
-    "x": 894.31749241658235,
+    "x": 1130.16333938294,
     "y": 0,
-    "z": 1,
-    "height": 68.594539939332648,
-    "width": 150.13144590495449
+    "z": 8000,
+    "height": 68.529945553539022,
+    "width": 149.83666061705989,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "slicer",
@@ -22,11 +23,11 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "MesCorto"
+                  "Property": "Mes"
                 }
               },
-              "queryRef": "Calendario.MesCorto",
-              "nativeQueryRef": "MesCorto",
+              "queryRef": "Calendario.Mes",
+              "nativeQueryRef": "Mes",
               "active": true
             }
           ]
@@ -46,26 +47,55 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "c",
+                    "Entity": "Calendario",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "c"
+                                }
+                              },
+                              "Property": "Mes"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Feb.'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "858c3080cfc77c376ce9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendario"
-              }
-            },
-            "Property": "MesCorto"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

@@ -18,7 +18,7 @@ table DesempeñoTiendas
 	column Date
 		dataType: dateTime
 		isHidden
-		formatString: Long Date
+		formatString: dd-mm-yyyy
 		lineageTag: e3870f24-5134-4a08-9aa5-c0a7c0940396
 		summarizeBy: none
 		sourceColumn: Date
@@ -26,6 +26,8 @@ table DesempeñoTiendas
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	/// Identificador de tienda. FK a Tiendas. Oculto.
 	column Store

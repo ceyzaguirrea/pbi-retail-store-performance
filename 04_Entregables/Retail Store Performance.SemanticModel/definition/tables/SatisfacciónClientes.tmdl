@@ -36,7 +36,7 @@ table SatisfacciónClientes
 	column Date
 		dataType: dateTime
 		isHidden
-		formatString: Long Date
+		formatString: dd-mm-yyyy
 		lineageTag: c6a4dec9-3224-4282-a6bb-7d515a0a1324
 		summarizeBy: none
 		sourceColumn: Date
@@ -44,6 +44,8 @@ table SatisfacciónClientes
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	/// Identificador de tienda. FK a Tiendas. Oculto.
 	column Store

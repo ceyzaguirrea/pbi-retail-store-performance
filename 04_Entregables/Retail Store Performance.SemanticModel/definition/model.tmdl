@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["fnLoad_csv","Earnings","EarningsBudget","DesempeñoTiendas","VentasFrescos","SatisfacciónClientes","StoreLocations","UbicacionesGeográficas","Tiendas","Categorías","PreguntasEncuesta","_Porcentaje","_FiltroUmbral","Calendario","Medidas"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table Calendario
 ref table DesempeñoTiendas

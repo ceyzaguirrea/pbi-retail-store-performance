@@ -48,7 +48,7 @@ table VentasFrescos
 	column Date
 		dataType: dateTime
 		isHidden
-		formatString: Long Date
+		formatString: dd-mm-yyyy
 		lineageTag: d07b7660-3132-40c9-89a4-042eb0d1194a
 		summarizeBy: none
 		sourceColumn: Date
@@ -56,6 +56,8 @@ table VentasFrescos
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	/// Identificador de tienda. FK a Tiendas. Oculto.
 	column Store
@@ -81,7 +83,8 @@ table VentasFrescos
 				    DuplicarClave = Table.DuplicateColumn(EliminarClave, "DateStoreKey", "DateStoreKeyCopy"),
 				    SepararFechaTienda = Table.SplitColumn(DuplicarClave, "DateStoreKeyCopy", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"Date", "Store"}),
 				    TiparFecha = Table.TransformColumnTypes(SepararFechaTienda, {{"Date", type date}}, "en-US"),
-				    TiparColumnas = Table.TransformColumnTypes(TiparFecha,{{"Sales", Currency.Type}, {"CategoryID", Int64.Type}, {"DateStoreKey", type text}, {"Same_Store", type text}, {"Store", Int64.Type}})
+				    ReplacedValue = Table.ReplaceValue(TiparFecha,".",",",Replacer.ReplaceText,{"Sales"}),
+				    TiparColumnas = Table.TransformColumnTypes(ReplacedValue,{{"Sales", Currency.Type}, {"CategoryID", Int64.Type}, {"DateStoreKey", type text}, {"Same_Store", type text}, {"Store", Int64.Type}})
 				in
 				    TiparColumnas
 

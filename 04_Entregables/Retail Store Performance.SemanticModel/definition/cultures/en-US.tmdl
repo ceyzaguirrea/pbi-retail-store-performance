@@ -1,2 +1,7026 @@
 cultureInfo en-US
 
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "medida.ventas_totales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas totales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas totales": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Ventas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.presupuesto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Presupuesto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "presupuesto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.puntaje_satisfacción": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Puntaje satisfacción"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "puntaje satisfacción": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Satisfacción": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.cumplimiento_presupuesto_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Cumplimiento presupuesto %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cumplimiento presupuesto %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cumplimiento presupuesto percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "cumplimiento presupuesto pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "vs Ppto %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "calendario": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendario"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "calendario": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendario.fecha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendario",
+			          "ConceptualProperty": "Fecha"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fecha": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendario.año": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendario",
+			          "ConceptualProperty": "Año"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "año": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendario.me": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendario",
+			          "ConceptualProperty": "Mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "me": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendario.mes_año": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendario",
+			          "ConceptualProperty": "MesAño"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mes año": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me año": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "MesAño": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "calendario.mes_año_orden": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendario",
+			          "ConceptualProperty": "MesAñoOrden"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mes año orden": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me año orden": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "MesAñoOrden": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "calendario.mes_orden": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendario",
+			          "ConceptualProperty": "MesOrden"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mes orden": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me orden": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "MesOrden": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "desempeño_tienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DesempeñoTiendas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "desempeño tienda": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DesempeñoTiendas": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "desempeño_tienda.actual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DesempeñoTiendas",
+			          "ConceptualProperty": "Actual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "actual": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "real": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "existent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "tangible": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "desempeño_tienda.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DesempeñoTiendas",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "date": {
+			            "Type": "Noun",
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "desempeño_tienda.store": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DesempeñoTiendas",
+			          "ConceptualProperty": "Store"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "store": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "accumulation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "stock": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "supply": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "stockpile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "hoard": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "pile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "storehouse": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "storeroom": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "desempeño_tienda.budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DesempeñoTiendas",
+			          "ConceptualProperty": "Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "ventas_fresco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VentasFrescos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas fresco": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta fresco": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "VentasFrescos": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "venta frieze": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "venta mural": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "venta wall": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "venta painting": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "ventas_fresco.sale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VentasFrescos",
+			          "ConceptualProperty": "Sales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sale": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "auction": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "transaction": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "deal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "trade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "vending": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "retailing": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "selling": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "ventas_fresco.category_ID": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VentasFrescos",
+			          "ConceptualProperty": "CategoryID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "category ID": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CategoryID": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "category": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "category identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "category identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "category identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "classification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "category credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "type": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "grouping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "classification id": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "ventas_fresco.date_store_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VentasFrescos",
+			          "ConceptualProperty": "DateStoreKey"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "date store key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DateStoreKey": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "store key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "moment store key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "period store key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "date store solution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store basis": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store recipe": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store interpretation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store resolution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "ventas_fresco.same_store": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VentasFrescos",
+			          "ConceptualProperty": "Same_Store"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "same store": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Same_Store": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "store": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "same accumulation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "same collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "accumulation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "same stock": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "same supply": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "same stockpile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "same hoard": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "same mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "same pile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "ventas_fresco.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VentasFrescos",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "date": {
+			            "Type": "Noun",
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "ventas_fresco.store": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VentasFrescos",
+			          "ConceptualProperty": "Store"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "store": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "accumulation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "stock": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "supply": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "stockpile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "hoard": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "pile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "storehouse": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "storeroom": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SatisfacciónClientes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "satisfacción cliente": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SatisfacciónClientes": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente.score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SatisfacciónClientes",
+			          "ConceptualProperty": "Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "score": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "notch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "slash": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "groove": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "nick": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "cut": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mark": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "tally": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "grade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "result": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente.entity__AnswerCount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SatisfacciónClientes",
+			          "ConceptualProperty": "_AnswerCount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_AnswerCount": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente.date_store_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SatisfacciónClientes",
+			          "ConceptualProperty": "DateStoreKey"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "date store key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "DateStoreKey": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "store key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "moment store key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "period store key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "date store solution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store basis": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store recipe": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store interpretation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "date store resolution": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SatisfacciónClientes",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "date": {
+			            "Type": "Noun",
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "satisfacción_cliente.store": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SatisfacciónClientes",
+			          "ConceptualProperty": "Store"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "store": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "accumulation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "stock": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "supply": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "stockpile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "hoard": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "pile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "storehouse": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "storeroom": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente.measurement_ID": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SatisfacciónClientes",
+			          "ConceptualProperty": "MeasurementID"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "measurement ID": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MeasurementID": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "measurement": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "measurement identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "measurement identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "measurement identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "measurement credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "extent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "depth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "width": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "breadth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "length": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "volume": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "tienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tienda": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.id_tienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "IdTienda"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id tienda": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IdTienda": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification tienda": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity tienda": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier tienda": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential tienda": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.tipo_tienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "TipoTienda"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tipo tienda": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "TipoTienda": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.gerente_distrito": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "GerenteDistrito"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gerente distrito": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "GerenteDistrito": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.nombre_distrito": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "NombreDistrito"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nombre distrito": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "NombreDistrito": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.región_mercado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "RegiónMercado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "región mercado": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "RegiónMercado": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Región": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.gerente_mercado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "GerenteMercado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gerente mercado": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "GerenteMercado": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.gerente_región": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "GerenteRegión"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gerente región": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "GerenteRegión": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.país": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "País"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "país": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.ciudad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "Ciudad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ciudad": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.código_postal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "CódigoPostal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "código postal": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CódigoPostal": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "tienda.clave_geo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tiendas",
+			          "ConceptualProperty": "ClaveGeo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "clave geo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ClaveGeo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "geo": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "categoría": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Categorías"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "categoría": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "categoría.id_categoría": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Categorías",
+			          "ConceptualProperty": "IdCategoría"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id categoría": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IdCategoría": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification categoría": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity categoría": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier categoría": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential categoría": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "categoría.categoría": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Categorías",
+			          "ConceptualProperty": "Categoría"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "categoría": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "categoría name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "preguntas_encuesta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PreguntasEncuesta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "preguntas encuesta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "pregunta encuesta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "PreguntasEncuesta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta.medición": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PreguntasEncuesta",
+			          "ConceptualProperty": "Medición"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "medición": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta.foco_evaluación": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PreguntasEncuesta",
+			          "ConceptualProperty": "FocoEvaluación"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "foco evaluación": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FocoEvaluación": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta.área": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PreguntasEncuesta",
+			          "ConceptualProperty": "Área"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "área": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta.orden_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PreguntasEncuesta",
+			          "ConceptualProperty": "OrdenFoco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "orden foco": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "OrdenFoco": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta.id_medición": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "PreguntasEncuesta",
+			          "ConceptualProperty": "IdMedición"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id medición": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IdMedición": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification medición": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity medición": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier medición": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential medición": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "entity__porcentaje": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Porcentaje"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_porcentaje": {
+			            "State": "Generated",
+			            "Weight": 0.87
+			          }
+			        }
+			      ]
+			    },
+			    "entity__porcentaje.entity__porcentaje": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Porcentaje",
+			          "ConceptualProperty": "_Porcentaje"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_porcentaje": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__FiltroUmbral": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_FiltroUmbral"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_FiltroUmbral": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__FiltroUmbral.entity__MostrarTienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_FiltroUmbral",
+			          "ConceptualProperty": "_MostrarTiendas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_MostrarTienda": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ubicaciones geográfica": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ubicacione geográfica": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "UbicacionesGeográficas": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.código_país": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "CódigoPaís"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "código país": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CódigoPaís": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.clave_geo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "ClaveGeo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "clave geo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ClaveGeo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "geo": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.estado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "Estado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "estado": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.condado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "Condado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "condado": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.latitud": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "Latitud"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "latitud": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.longitud": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "Longitud"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "longitud": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.precisión": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "Precisión"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "precisión": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica.coordenada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "UbicacionesGeográficas",
+			          "ConceptualProperty": "Coordenadas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "coordenada": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "medida": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity___tiendas_bajo_presupuesto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_% Tiendas bajo presupuesto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_% tiendas bajo presupuesto": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "_ percentage tienda bajo presupuesto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "_ pct tienda bajo presupuesto": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__días_en_período": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Días en período"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_días en período": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__tiendas_bajo_presupuesto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Tiendas bajo presupuesto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_tiendas bajo presupuesto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__tiendas_con_datos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Tiendas con datos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_tiendas con datos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_año_anterior": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas año anterior"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas año anterior": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Ventas LY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_YoY_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas YoY %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas YoY %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta yoy percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "venta yoy pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_YTD": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas YTD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas YTD": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta year to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "medida.presupuesto_YTD": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Presupuesto YTD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "presupuesto YTD": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "presupuesto year to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "medida.variación_presupuesto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Variación presupuesto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variación presupuesto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_frescos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas frescos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas frescos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_frescos_LY": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas frescos LY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas frescos LY": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_frescos_misma_tienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas frescos misma tienda"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas frescos misma tienda": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Ventas frescos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_frescos_YoY_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas frescos YoY %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas frescos YoY %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta fresco yoy percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "venta fresco yoy pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ventas_frescos_YTD": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ventas frescos YTD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas frescos YTD": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta fresco year to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.623
+			          }
+			        }
+			      ]
+			    },
+			    "medida.APSD_frescos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "APSD frescos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "APSD frescos": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "frescos": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "medida.APSD_vs_objetivo_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "APSD vs objetivo %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "APSD vs objetivo %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "apsd vs objetivo percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "apsd vs objetivo pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        }
+			      ]
+			    },
+			    "medida.mix_frescos_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Mix frescos %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mix frescos %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "mix fresco percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "mix fresco pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "medida.objetivo_APSD": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Objetivo APSD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "objetivo APSD": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__semáforo_frescos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Semáforo frescos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_semáforo frescos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__semáforo_satisfacción": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Semáforo satisfacción"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_semáforo satisfacción": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__semáforo_ventas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Semáforo ventas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_semáforo ventas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ranking_ventas_asc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ranking ventas (asc)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ranking ventas (asc)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ranking ventas": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ranking_ventas_desc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ranking ventas (desc)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ranking ventas (desc)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ranking ventas": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "ranking venta ( description )": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        }
+			      ]
+			    },
+			    "medida.objetivo_satisfacción": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Objetivo satisfacción"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "objetivo satisfacción": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.satisfacción_vs_objetivo_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Satisfacción vs objetivo %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "satisfacción vs objetivo %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "satisfacción vs objetivo percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "satisfacción vs objetivo pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        }
+			      ]
+			    },
+			    "medida.variación_satisfacción": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Variación satisfacción"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "variación satisfacción": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ref_ventas_ppto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ref Ventas Ppto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ref ventas ppto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ref_ventas_LY": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ref Ventas LY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ref ventas LY": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ref_cumpl__ppto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ref Cumpl. Ppto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ref cumpl. ppto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ref_satisf__objetivo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ref Satisf. Objetivo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ref satisf. objetivo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.color_ventas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Color Ventas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "color ventas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.color_satisfacción": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Color Satisfacción"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "color satisfacción": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__MesSeleccionado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_MesSeleccionado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_MesSeleccionado": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__UltimoMesConDatos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_UltimoMesConDatos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_UltimoMesConDatos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.etiqueta_contexto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Etiqueta contexto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "etiqueta contexto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ref_var__presupuesto_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ref Var. Presupuesto $"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ref var. presupuesto $": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ref var. presupuesto dollar": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "medida.color_cumplimiento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Color Cumplimiento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "color cumplimiento": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.objetivo_frescos_SS": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Objetivo frescos SS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "objetivo frescos SS": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ref_frescos_SS_objetivo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ref Frescos SS Objetivo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ref frescos SS objetivo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.color_frescos_SS": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Color Frescos SS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "color frescos SS": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SS": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "frescos SS": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "medida.ref_frescos_SS_LY": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Ref Frescos SS LY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ref frescos SS LY": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "LY": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "SS LY": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "frescos SS LY": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "ventas_fresco_has_tienda": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_tiendas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "ventas_fresco"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_ventas_frescoes"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_calendario": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "calendario"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_calendarios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "ventas_fresco"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_ventas_frescoes"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_categoría": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "categoría": {
+			          "Target": {
+			            "Entity": "categoría"
+			          },
+			          "Nouns": [
+			            {
+			              "category": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "categoría"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_categorías"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "categoría"
+			            },
+			            "Object": {
+			              "Role": "ventas_fresco"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "categorías_have_ventas_frescoes"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_tienda": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_tiendas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "desempeño_tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_desempeño_tiendas"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_calendario": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "calendario"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_calendarios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "desempeño_tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_desempeño_tiendas"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_ref_frescos_SS_LY": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.ref_frescos_SS_LY": {
+			          "Target": {
+			            "Entity": "medida.ref_frescos_SS_LY"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.ref_frescos_SS_LY"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_ref_frescos_SS_LY"
+			        }
+			      ]
+			    },
+			    "medida_has_color_frescos_SS": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.color_frescos_SS": {
+			          "Target": {
+			            "Entity": "medida.color_frescos_SS"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.color_frescos_SS"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_color_frescos_SS"
+			        }
+			      ]
+			    },
+			    "medida_has_ref_frescos_SS_objetivo": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.ref_frescos_SS_objetivo": {
+			          "Target": {
+			            "Entity": "medida.ref_frescos_SS_objetivo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.ref_frescos_SS_objetivo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_ref_frescos_SS_objetivo"
+			        }
+			      ]
+			    },
+			    "medida_has_objetivo_frescos_SS": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.objetivo_frescos_SS": {
+			          "Target": {
+			            "Entity": "medida.objetivo_frescos_SS"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.objetivo_frescos_SS"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_objetivo_frescos_SS"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_color_cumplimiento": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.color_cumplimiento": {
+			          "Target": {
+			            "Entity": "medida.color_cumplimiento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.color_cumplimiento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_color_cumplimiento"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ref_var__presupuesto_": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ref_var__presupuesto_": {
+			          "Target": {
+			            "Entity": "medida.ref_var__presupuesto_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ref_var__presupuesto_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ref_var__presupuesto_"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_etiqueta_contexto": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.etiqueta_contexto": {
+			          "Target": {
+			            "Entity": "medida.etiqueta_contexto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.etiqueta_contexto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_etiqueta_contexto"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_etiqueta_contexto": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.etiqueta_contexto": {
+			          "Target": {
+			            "Entity": "medida.etiqueta_contexto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.etiqueta_contexto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_etiqueta_contexto"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_entity__UltimoMesConDatos": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.entity__UltimoMesConDatos": {
+			          "Target": {
+			            "Entity": "medida.entity__UltimoMesConDatos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__UltimoMesConDatos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have__UltimoMesConDatos"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_entity__UltimoMesConDatos": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.entity__UltimoMesConDatos": {
+			          "Target": {
+			            "Entity": "medida.entity__UltimoMesConDatos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__UltimoMesConDatos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have__UltimoMesConDatos"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_entity__MesSeleccionado": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.entity__MesSeleccionado": {
+			          "Target": {
+			            "Entity": "medida.entity__MesSeleccionado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__MesSeleccionado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have__MesSeleccionado"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_medida_color_satisfacción": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "medida.color_satisfacción": {
+			          "Target": {
+			            "Entity": "medida.color_satisfacción"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "medida.color_satisfacción"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_color_satisfacción"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_color_ventas": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.color_ventas": {
+			          "Target": {
+			            "Entity": "medida.color_ventas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.color_ventas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_color_ventas"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_medida_ref_satisf__objetivo": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "medida.ref_satisf__objetivo": {
+			          "Target": {
+			            "Entity": "medida.ref_satisf__objetivo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "medida.ref_satisf__objetivo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_ref_satisf__objetivo"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ref_cumpl__ppto": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ref_cumpl__ppto": {
+			          "Target": {
+			            "Entity": "medida.ref_cumpl__ppto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ref_cumpl__ppto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ref_cumpl__ppto"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ref_ventas_LY": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ref_ventas_LY": {
+			          "Target": {
+			            "Entity": "medida.ref_ventas_LY"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ref_ventas_LY"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ref_ventas_LY"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ref_ventas_ppto": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ref_ventas_ppto": {
+			          "Target": {
+			            "Entity": "medida.ref_ventas_ppto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ref_ventas_ppto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ref_ventas_ppto"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_medida_variación_satisfacción": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "medida.variación_satisfacción": {
+			          "Target": {
+			            "Entity": "medida.variación_satisfacción"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "medida.variación_satisfacción"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_variación_satisfacción"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_medida_satisfacción_vs_objetivo_": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "medida.satisfacción_vs_objetivo_": {
+			          "Target": {
+			            "Entity": "medida.satisfacción_vs_objetivo_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "medida.satisfacción_vs_objetivo_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_satisfacción_vs_objetivo_"
+			        }
+			      ]
+			    },
+			    "medida_has_objetivo_satisfacción": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.objetivo_satisfacción": {
+			          "Target": {
+			            "Entity": "medida.objetivo_satisfacción"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.objetivo_satisfacción"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_objetivo_satisfacción"
+			        }
+			      ]
+			    },
+			    "medida_has_ranking_ventas_desc": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.ranking_ventas_desc": {
+			          "Target": {
+			            "Entity": "medida.ranking_ventas_desc"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.ranking_ventas_desc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_ranking_ventas_desc"
+			        }
+			      ]
+			    },
+			    "medida_has_ranking_ventas_asc": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.ranking_ventas_asc": {
+			          "Target": {
+			            "Entity": "medida.ranking_ventas_asc"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.ranking_ventas_asc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_ranking_ventas_asc"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_entity__semáforo_ventas": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.entity__semáforo_ventas": {
+			          "Target": {
+			            "Entity": "medida.entity__semáforo_ventas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__semáforo_ventas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have__semáforo_ventas"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_medida_entity__semáforo_satisfacción": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "medida.entity__semáforo_satisfacción": {
+			          "Target": {
+			            "Entity": "medida.entity__semáforo_satisfacción"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__semáforo_satisfacción"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have__semáforo_satisfacción"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_entity__semáforo_frescos": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.entity__semáforo_frescos": {
+			          "Target": {
+			            "Entity": "medida.entity__semáforo_frescos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__semáforo_frescos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have__semáforo_frescos"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_entity__semáforo_frescos": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.entity__semáforo_frescos": {
+			          "Target": {
+			            "Entity": "medida.entity__semáforo_frescos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__semáforo_frescos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have__semáforo_frescos"
+			        }
+			      ]
+			    },
+			    "medida_has_objetivo_APSD": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.objetivo_APSD": {
+			          "Target": {
+			            "Entity": "medida.objetivo_APSD"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.objetivo_APSD"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_objetivo_APSD"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_mix_frescos_": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.mix_frescos_": {
+			          "Target": {
+			            "Entity": "medida.mix_frescos_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.mix_frescos_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_mix_frescos_"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_mix_frescos_": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.mix_frescos_": {
+			          "Target": {
+			            "Entity": "medida.mix_frescos_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.mix_frescos_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_mix_frescos_"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_APSD_vs_objetivo_": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.APSD_vs_objetivo_": {
+			          "Target": {
+			            "Entity": "medida.APSD_vs_objetivo_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.APSD_vs_objetivo_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_APSD_vs_objetivo_"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_APSD_vs_objetivo_": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.APSD_vs_objetivo_": {
+			          "Target": {
+			            "Entity": "medida.APSD_vs_objetivo_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.APSD_vs_objetivo_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_APSD_vs_objetivo_"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_APSD_frescos": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.APSD_frescos": {
+			          "Target": {
+			            "Entity": "medida.APSD_frescos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.APSD_frescos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_APSD_frescos"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_APSD_frescos": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.APSD_frescos": {
+			          "Target": {
+			            "Entity": "medida.APSD_frescos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.APSD_frescos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_APSD_frescos"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_ventas_frescos_YTD": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.ventas_frescos_YTD": {
+			          "Target": {
+			            "Entity": "medida.ventas_frescos_YTD"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_frescos_YTD"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_ventas_frescos_YTD"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_ventas_frescos_YTD": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.ventas_frescos_YTD": {
+			          "Target": {
+			            "Entity": "medida.ventas_frescos_YTD"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_frescos_YTD"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_ventas_frescos_YTD"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_ventas_frescos_YoY_": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.ventas_frescos_YoY_": {
+			          "Target": {
+			            "Entity": "medida.ventas_frescos_YoY_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_frescos_YoY_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_ventas_frescos_YoY_"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_ventas_frescos_misma_tienda": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.ventas_frescos_misma_tienda": {
+			          "Target": {
+			            "Entity": "medida.ventas_frescos_misma_tienda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_frescos_misma_tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_ventas_frescos_misma_tienda"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_ventas_frescos_LY": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.ventas_frescos_LY": {
+			          "Target": {
+			            "Entity": "medida.ventas_frescos_LY"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_frescos_LY"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_ventas_frescos_LY"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_medida_ventas_frescos": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "medida.ventas_frescos": {
+			          "Target": {
+			            "Entity": "medida.ventas_frescos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_frescos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_ventas_frescos"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_variación_presupuesto": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.variación_presupuesto": {
+			          "Target": {
+			            "Entity": "medida.variación_presupuesto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.variación_presupuesto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_variación_presupuesto"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_presupuesto_YTD": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.presupuesto_YTD": {
+			          "Target": {
+			            "Entity": "medida.presupuesto_YTD"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.presupuesto_YTD"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_presupuesto_YTD"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_presupuesto_YTD": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.presupuesto_YTD": {
+			          "Target": {
+			            "Entity": "medida.presupuesto_YTD"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.presupuesto_YTD"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_presupuesto_YTD"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ventas_YTD": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ventas_YTD": {
+			          "Target": {
+			            "Entity": "medida.ventas_YTD"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_YTD"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ventas_YTD"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_ventas_YTD": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.ventas_YTD": {
+			          "Target": {
+			            "Entity": "medida.ventas_YTD"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_YTD"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_ventas_YTD"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ventas_YoY_": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ventas_YoY_": {
+			          "Target": {
+			            "Entity": "medida.ventas_YoY_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_YoY_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ventas_YoY_"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ventas_año_anterior": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ventas_año_anterior": {
+			          "Target": {
+			            "Entity": "medida.ventas_año_anterior"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_año_anterior"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ventas_año_anterior"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_entity__tiendas_con_datos": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.entity__tiendas_con_datos": {
+			          "Target": {
+			            "Entity": "medida.entity__tiendas_con_datos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__tiendas_con_datos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have__tiendas_con_datos"
+			        }
+			      ]
+			    },
+			    "medida_has_entity__tiendas_bajo_presupuesto": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.entity__tiendas_bajo_presupuesto": {
+			          "Target": {
+			            "Entity": "medida.entity__tiendas_bajo_presupuesto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__tiendas_bajo_presupuesto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have__tiendas_bajo_presupuesto"
+			        }
+			      ]
+			    },
+			    "calendario_has_medida_entity__días_en_período": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "medida.entity__días_en_período": {
+			          "Target": {
+			            "Entity": "medida.entity__días_en_período"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "medida.entity__días_en_período"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have__días_en_período"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_entity___tiendas_bajo_presupuesto": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.entity___tiendas_bajo_presupuesto": {
+			          "Target": {
+			            "Entity": "medida.entity___tiendas_bajo_presupuesto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.entity___tiendas_bajo_presupuesto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have___tiendas_bajo_presupuesto"
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica_has_longitud": {
+			      "Binding": {
+			        "ConceptualEntity": "UbicacionesGeográficas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ubicaciones_geográfica": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica"
+			          }
+			        },
+			        "ubicaciones_geográfica.longitud": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica.longitud"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ubicaciones_geográfica"
+			            },
+			            "Object": {
+			              "Role": "ubicaciones_geográfica.longitud"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ubicaciones_geográficas_have_longituds"
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica_has_latitud": {
+			      "Binding": {
+			        "ConceptualEntity": "UbicacionesGeográficas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ubicaciones_geográfica": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica"
+			          }
+			        },
+			        "ubicaciones_geográfica.latitud": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica.latitud"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ubicaciones_geográfica"
+			            },
+			            "Object": {
+			              "Role": "ubicaciones_geográfica.latitud"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ubicaciones_geográficas_have_latituds"
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica_has_condado": {
+			      "Binding": {
+			        "ConceptualEntity": "UbicacionesGeográficas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ubicaciones_geográfica": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica"
+			          }
+			        },
+			        "ubicaciones_geográfica.condado": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica.condado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ubicaciones_geográfica"
+			            },
+			            "Object": {
+			              "Role": "ubicaciones_geográfica.condado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ubicaciones_geográficas_have_condados"
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica_has_estado": {
+			      "Binding": {
+			        "ConceptualEntity": "UbicacionesGeográficas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ubicaciones_geográfica": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica"
+			          }
+			        },
+			        "ubicaciones_geográfica.estado": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica.estado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ubicaciones_geográfica"
+			            },
+			            "Object": {
+			              "Role": "ubicaciones_geográfica.estado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ubicaciones_geográficas_have_estado"
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica_has_clave_geo": {
+			      "Binding": {
+			        "ConceptualEntity": "UbicacionesGeográficas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ubicaciones_geográfica": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica"
+			          }
+			        },
+			        "ubicaciones_geográfica.clave_geo": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica.clave_geo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ubicaciones_geográfica"
+			            },
+			            "Object": {
+			              "Role": "ubicaciones_geográfica.clave_geo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ubicaciones_geográficas_have_clave_geos"
+			        }
+			      ]
+			    },
+			    "ubicaciones_geográfica_has_código_país": {
+			      "Binding": {
+			        "ConceptualEntity": "UbicacionesGeográficas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ubicaciones_geográfica": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica"
+			          }
+			        },
+			        "ubicaciones_geográfica.código_país": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica.código_país"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ubicaciones_geográfica"
+			            },
+			            "Object": {
+			              "Role": "ubicaciones_geográfica.código_país"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ubicaciones_geográficas_have_código_país"
+			        }
+			      ]
+			    },
+			    "entity__FiltroUmbral_has_entity__MostrarTienda": {
+			      "Binding": {
+			        "ConceptualEntity": "_FiltroUmbral"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__FiltroUmbral": {
+			          "Target": {
+			            "Entity": "entity__FiltroUmbral"
+			          }
+			        },
+			        "entity__FiltroUmbral.entity__MostrarTienda": {
+			          "Target": {
+			            "Entity": "entity__FiltroUmbral.entity__MostrarTienda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__FiltroUmbral"
+			            },
+			            "Object": {
+			              "Role": "entity__FiltroUmbral.entity__MostrarTienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_FiltroUmbrals_have__MostrarTiendas"
+			        }
+			      ]
+			    },
+			    "entity__porcentaje_has_entity__porcentaje": {
+			      "Binding": {
+			        "ConceptualEntity": "_Porcentaje"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__porcentaje": {
+			          "Target": {
+			            "Entity": "entity__porcentaje"
+			          }
+			        },
+			        "entity__porcentaje.entity__porcentaje": {
+			          "Target": {
+			            "Entity": "entity__porcentaje.entity__porcentaje"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__porcentaje"
+			            },
+			            "Object": {
+			              "Role": "entity__porcentaje.entity__porcentaje"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_porcentajes_have__porcentajes"
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta_has_área": {
+			      "Binding": {
+			        "ConceptualEntity": "PreguntasEncuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "preguntas_encuesta": {
+			          "Target": {
+			            "Entity": "preguntas_encuesta"
+			          }
+			        },
+			        "preguntas_encuesta.área": {
+			          "Target": {
+			            "Entity": "preguntas_encuesta.área"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "preguntas_encuesta"
+			            },
+			            "Object": {
+			              "Role": "preguntas_encuesta.área"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "preguntas_encuestas_have_áreas"
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta_has_foco_evaluación": {
+			      "Binding": {
+			        "ConceptualEntity": "PreguntasEncuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "preguntas_encuesta": {
+			          "Target": {
+			            "Entity": "preguntas_encuesta"
+			          }
+			        },
+			        "preguntas_encuesta.foco_evaluación": {
+			          "Target": {
+			            "Entity": "preguntas_encuesta.foco_evaluación"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "preguntas_encuesta"
+			            },
+			            "Object": {
+			              "Role": "preguntas_encuesta.foco_evaluación"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "preguntas_encuestas_have_foco_evaluacións"
+			        }
+			      ]
+			    },
+			    "preguntas_encuesta_has_medición": {
+			      "Binding": {
+			        "ConceptualEntity": "PreguntasEncuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "preguntas_encuesta": {
+			          "Target": {
+			            "Entity": "preguntas_encuesta"
+			          }
+			        },
+			        "preguntas_encuesta.medición": {
+			          "Target": {
+			            "Entity": "preguntas_encuesta.medición"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "preguntas_encuesta"
+			            },
+			            "Object": {
+			              "Role": "preguntas_encuesta.medición"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "preguntas_encuestas_have_medicións"
+			        }
+			      ]
+			    },
+			    "categoría_has_categoría": {
+			      "Binding": {
+			        "ConceptualEntity": "Categorías"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "categoría": {
+			          "Target": {
+			            "Entity": "categoría"
+			          }
+			        },
+			        "categoría.categoría": {
+			          "Target": {
+			            "Entity": "categoría.categoría"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "categoría"
+			            },
+			            "Object": {
+			              "Role": "categoría.categoría"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "categorías_have_categorías"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "categoría"
+			            },
+			            "Name": {
+			              "Role": "categoría.categoría"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "categorías_are_names_IDs_of_categorías"
+			        }
+			      ]
+			    },
+			    "tienda_has_código_postal": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.código_postal": {
+			          "Target": {
+			            "Entity": "tienda.código_postal"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.código_postal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_código_postal"
+			        }
+			      ]
+			    },
+			    "tienda_has_ciudad": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.ciudad": {
+			          "Target": {
+			            "Entity": "tienda.ciudad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.ciudad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_ciudad"
+			        }
+			      ]
+			    },
+			    "tienda_has_país": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.país": {
+			          "Target": {
+			            "Entity": "tienda.país"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.país"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_país"
+			        }
+			      ]
+			    },
+			    "tienda_has_gerente_región": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.gerente_región": {
+			          "Target": {
+			            "Entity": "tienda.gerente_región"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.gerente_región"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_gerente_regións"
+			        }
+			      ]
+			    },
+			    "tienda_has_gerente_mercado": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.gerente_mercado": {
+			          "Target": {
+			            "Entity": "tienda.gerente_mercado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.gerente_mercado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_gerente_mercado"
+			        }
+			      ]
+			    },
+			    "tienda_has_región_mercado": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.región_mercado": {
+			          "Target": {
+			            "Entity": "tienda.región_mercado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.región_mercado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_región_mercado"
+			        }
+			      ]
+			    },
+			    "tienda_has_nombre_distrito": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.nombre_distrito": {
+			          "Target": {
+			            "Entity": "tienda.nombre_distrito"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.nombre_distrito"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_nombre_distrito"
+			        }
+			      ]
+			    },
+			    "tienda_has_gerente_distrito": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.gerente_distrito": {
+			          "Target": {
+			            "Entity": "tienda.gerente_distrito"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.gerente_distrito"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_gerente_distrito"
+			        }
+			      ]
+			    },
+			    "tienda_has_tipo_tienda": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.tipo_tienda": {
+			          "Target": {
+			            "Entity": "tienda.tipo_tienda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.tipo_tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_tipo_tiendas"
+			        }
+			      ]
+			    },
+			    "tienda_has_id_tienda": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "tienda.id_tienda": {
+			          "Target": {
+			            "Entity": "tienda.id_tienda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "tienda.id_tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_id_tiendas"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_entity__AnswerCount": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "satisfacción_cliente.entity__AnswerCount": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente.entity__AnswerCount"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "satisfacción_cliente.entity__AnswerCount"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have__AnswerCounts"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_score": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "satisfacción_cliente.score": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente.score"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "satisfacción_cliente.score"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_scores"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_same_store": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "ventas_fresco.same_store": {
+			          "Target": {
+			            "Entity": "ventas_fresco.same_store"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "ventas_fresco.same_store"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_same_stores"
+			        }
+			      ]
+			    },
+			    "ventas_fresco_has_sale": {
+			      "Binding": {
+			        "ConceptualEntity": "VentasFrescos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ventas_fresco": {
+			          "Target": {
+			            "Entity": "ventas_fresco"
+			          }
+			        },
+			        "ventas_fresco.sale": {
+			          "Target": {
+			            "Entity": "ventas_fresco.sale"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Object": {
+			              "Role": "ventas_fresco.sale"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventas_frescoes_have_sales"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "ventas_fresco"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "ventas_fresco.sale"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "sale_indicates_how_expensive_ventas_frescoes_are"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "desempeño_tienda.budget": {
+			          "Target": {
+			            "Entity": "desempeño_tienda.budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "desempeño_tienda.budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_budgets"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "desempeño_tienda.budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budget_indicates_how_expensive_desempeño_tiendas_are"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_actual": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "desempeño_tienda.actual": {
+			          "Target": {
+			            "Entity": "desempeño_tienda.actual"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "desempeño_tienda.actual"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_actuals"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "desempeño_tienda.actual"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "actual_indicates_how_expensive_desempeño_tiendas_are"
+			        }
+			      ]
+			    },
+			    "calendario_has_mes_orden": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "calendario.mes_orden": {
+			          "Target": {
+			            "Entity": "calendario.mes_orden"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "calendario.mes_orden"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_mes_ordens"
+			        }
+			      ]
+			    },
+			    "calendario_has_mes_año_orden": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "calendario.mes_año_orden": {
+			          "Target": {
+			            "Entity": "calendario.mes_año_orden"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "calendario.mes_año_orden"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_mes_año_ordens"
+			        }
+			      ]
+			    },
+			    "calendario_has_mes_año": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "calendario.mes_año": {
+			          "Target": {
+			            "Entity": "calendario.mes_año"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "calendario.mes_año"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_mes_años"
+			        }
+			      ]
+			    },
+			    "calendario_has_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "calendario.me": {
+			          "Target": {
+			            "Entity": "calendario.me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "calendario.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_me"
+			        }
+			      ]
+			    },
+			    "calendario_has_año": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "calendario.año": {
+			          "Target": {
+			            "Entity": "calendario.año"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "calendario.año"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_años"
+			        }
+			      ]
+			    },
+			    "calendario_has_fecha": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        },
+			        "calendario.fecha": {
+			          "Target": {
+			            "Entity": "calendario.fecha"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "calendario.fecha"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_fechas"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_cumplimiento_presupuesto_": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.cumplimiento_presupuesto_": {
+			          "Target": {
+			            "Entity": "medida.cumplimiento_presupuesto_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.cumplimiento_presupuesto_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_cumplimiento_presupuesto_"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_medida_puntaje_satisfacción": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "medida.puntaje_satisfacción": {
+			          "Target": {
+			            "Entity": "medida.puntaje_satisfacción"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "medida.puntaje_satisfacción"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_puntaje_satisfacción"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_presupuesto": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.presupuesto": {
+			          "Target": {
+			            "Entity": "medida.presupuesto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.presupuesto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_presupuesto"
+			        }
+			      ]
+			    },
+			    "desempeño_tienda_has_medida_ventas_totales": {
+			      "Binding": {
+			        "ConceptualEntity": "DesempeñoTiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "desempeño_tienda": {
+			          "Target": {
+			            "Entity": "desempeño_tienda"
+			          }
+			        },
+			        "medida.ventas_totales": {
+			          "Target": {
+			            "Entity": "medida.ventas_totales"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "desempeño_tienda"
+			            },
+			            "Object": {
+			              "Role": "medida.ventas_totales"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "desempeño_tiendas_have_ventas_totales"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_preguntas_encuesta": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "preguntas_encuesta": {
+			          "Target": {
+			            "Entity": "preguntas_encuesta"
+			          },
+			          "Nouns": [
+			            {
+			              "measurement": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "preguntas_encuesta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_preguntas_encuestas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "preguntas_encuesta"
+			            },
+			            "Object": {
+			              "Role": "satisfacción_cliente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "preguntas_encuestas_have_satisfacción_clientes"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_calendario": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "calendario": {
+			          "Target": {
+			            "Entity": "calendario"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "calendario"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_calendarios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendario"
+			            },
+			            "Object": {
+			              "Role": "satisfacción_cliente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendarios_have_satisfacción_clientes"
+			        }
+			      ]
+			    },
+			    "satisfacción_cliente_has_tienda": {
+			      "Binding": {
+			        "ConceptualEntity": "SatisfacciónClientes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "satisfacción_cliente": {
+			          "Target": {
+			            "Entity": "satisfacción_cliente"
+			          }
+			        },
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "satisfacción_cliente"
+			            },
+			            "Object": {
+			              "Role": "tienda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "satisfacción_clientes_have_tiendas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "satisfacción_cliente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_satisfacción_clientes"
+			        }
+			      ]
+			    },
+			    "tienda_has_ubicaciones_geográfica": {
+			      "Binding": {
+			        "ConceptualEntity": "Tiendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "tienda": {
+			          "Target": {
+			            "Entity": "tienda"
+			          }
+			        },
+			        "ubicaciones_geográfica": {
+			          "Target": {
+			            "Entity": "ubicaciones_geográfica"
+			          },
+			          "Nouns": [
+			            {
+			              "clave geo": {
+			                "State": "Generated"
+			              }
+			            },
+			            {
+			              "geo": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "tienda"
+			            },
+			            "Object": {
+			              "Role": "ubicaciones_geográfica"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tiendas_have_ubicaciones_geográficas"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

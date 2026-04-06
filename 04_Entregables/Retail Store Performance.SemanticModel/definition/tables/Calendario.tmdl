@@ -7,7 +7,7 @@ table Calendario
 	column Fecha
 		dataType: dateTime
 		isKey
-		formatString: Long Date
+		formatString: dd/MM/yyyy
 		lineageTag: e9026855-5281-401f-9652-1fb3bc31d328
 		summarizeBy: none
 		sourceColumn: Fecha
@@ -26,63 +26,43 @@ table Calendario
 
 		annotation SummarizationSetBy = Automatic
 
-	/// Número de trimestre del año (1-4).
-	column Trimestre
-		dataType: int64
-		formatString: 0
-		lineageTag: 710996de-0da6-489c-9cad-c86f381b6ed4
-		summarizeBy: none
-		sourceColumn: Trimestre
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Nombre del trimestre (ej. Q1 2014).
-	column NombreTrimestre
-		dataType: string
-		lineageTag: cc2a88de-d119-422d-802f-5d13358d84a6
-		summarizeBy: none
-		sourceColumn: NombreTrimestre
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Número de mes del año (1-12).
+	/// Nombre abreviado del mes capitalizado en español (ej. Ene, Feb). Ordenar por MesOrden.
 	column Mes
-		dataType: int64
-		formatString: 0
-		lineageTag: 27ef1f5f-aa08-48fa-895e-5e60cea10ba4
-		summarizeBy: none
-		sourceColumn: Mes
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Nombre completo del mes en español (ej. enero, febrero).
-	column NombreMes
-		dataType: string
-		lineageTag: f1f5bd35-bf5b-400e-af9b-cb8f6a360145
-		summarizeBy: none
-		sourceColumn: NombreMes
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Nombre abreviado del mes en español (ej. ene, feb).
-	column MesCorto
 		dataType: string
 		lineageTag: 8231f4a4-0133-458f-b89c-9c2eb12e1a09
 		summarizeBy: none
-		sourceColumn: MesCorto
-		sortByColumn: Mes
-
-		changedProperty = SortByColumn
+		sourceColumn: Mes
+		sortByColumn: MesOrden
 
 		annotation SummarizationSetBy = Automatic
 
-	/// Clave numérica de año-mes para ordenamiento (ej. 201401, 201412).
-	column AñoMes
+	/// Mes y año concatenados (ej. Ene2014). Ordenar por MesAñoOrden.
+	column MesAño
+		dataType: string
+		lineageTag: f1f5bd35-bf5b-400e-af9b-cb8f6a360145
+		summarizeBy: none
+		sourceColumn: MesAño
+		sortByColumn: MesAñoOrden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clave numérica año-mes para ordenamiento (ej. 201401, 201412).
+	column MesAñoOrden
 		dataType: int64
 		formatString: 0
 		lineageTag: 538c97a7-d256-413b-8162-33bbf8c428fc
 		summarizeBy: none
-		sourceColumn: AñoMes
+		sourceColumn: MesAñoOrden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Número de mes del año (1-12). Usado para ordenar la columna Mes.
+	column MesOrden
+		dataType: int64
+		formatString: 0
+		lineageTag: 27ef1f5f-aa08-48fa-895e-5e60cea10ba4
+		summarizeBy: none
+		sourceColumn: MesOrden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -90,24 +70,19 @@ table Calendario
 		mode: import
 		source =
 				let
-					FechaInicio     = #date(2014, 1, 1),
-					FechaFin        = #date(2015, 12, 31),
-					NDias           = Duration.Days(FechaFin - FechaInicio) + 1,
-					ListaFechas     = List.Transform(
-				                      List.Numbers(0, NDias),
-				                      each Date.AddDays(FechaInicio, _)
-				                  ),
-					Tabla           = Table.FromList(ListaFechas, Splitter.SplitByNothing(), {"Fecha"}),
-				TipoFecha       = Table.TransformColumnTypes(Tabla, {{"Fecha", type date}}),
-				AgregarAnio     = Table.AddColumn(TipoFecha,       "Año",             each Date.Year([Fecha]),                                          Int64.Type),
-				AgregarTrim     = Table.AddColumn(AgregarAnio,     "Trimestre",       each Date.QuarterOfYear([Fecha]),                                 Int64.Type),
-				AgregarNomTrim  = Table.AddColumn(AgregarTrim,     "NombreTrimestre", each "Q" & Text.From(Date.QuarterOfYear([Fecha])) & " " & Text.From(Date.Year([Fecha])), type text),
-				AgregarMes      = Table.AddColumn(AgregarNomTrim,  "Mes",             each Date.Month([Fecha]),                                         Int64.Type),
-				AgregarNomMes   = Table.AddColumn(AgregarMes,      "NombreMes",       each Date.ToText([Fecha], "MMMM", "es-CL"),                      type text),
-				AgregarMesCorto = Table.AddColumn(AgregarNomMes,   "MesCorto",        each Date.ToText([Fecha], "MMM", "es-CL"),                       type text),
-				AgregarAnioMes  = Table.AddColumn(AgregarMesCorto, "AñoMes",          each Date.Year([Fecha]) * 100 + Date.Month([Fecha]),              Int64.Type)
+					FechaInicio         = #date(2014, 1, 1),
+					FechaFin            = #date(2015, 12, 31),
+					NDias               = Duration.Days(FechaFin - FechaInicio) + 1,
+					ListaFechas         = List.Transform(List.Numbers(0, NDias), each Date.AddDays(FechaInicio, _)),
+					Tabla               = Table.FromList(ListaFechas, Splitter.SplitByNothing(), {"Fecha"}),
+					TipoFecha           = Table.TransformColumnTypes(Tabla, {{"Fecha", type date}}),
+					AgregarAnio         = Table.AddColumn(TipoFecha,          "Año",          each Date.Year([Fecha]),                                                                 Int64.Type),
+					AgregarMes          = Table.AddColumn(AgregarAnio,        "Mes",          each Text.Proper(Date.ToText([Fecha], "MMM", "es-CL")),                                 type text),
+					AgregarMesOrden     = Table.AddColumn(AgregarMes,         "MesOrden",     each Date.Month([Fecha]),                                                                Int64.Type),
+					AgregarMesAnio      = Table.AddColumn(AgregarMesOrden,    "MesAño",       each Text.Proper(Date.ToText([Fecha], "MMM", "es-CL")) & Text.From(Date.Year([Fecha])), type text),
+					AgregarMesAnioOrden = Table.AddColumn(AgregarMesAnio,     "MesAñoOrden",  each Date.Year([Fecha]) * 100 + Date.Month([Fecha]),                                    Int64.Type)
 				in
-					AgregarAnioMes
+					AgregarMesAnioOrden
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "11aa000000000006",
+  "position": {
+    "x": 10921,
+    "y": 79,
+    "z": 3000,
+    "height": 105,
+    "width": 343,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Puntaje satisfacción"
+                }
+              },
+              "queryRef": "Medidas.Puntaje satisfacción",
+              "nativeQueryRef": "Puntaje satisfacción",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

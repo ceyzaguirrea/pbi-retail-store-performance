@@ -31,12 +31,8 @@ table Medidas
 		displayFolder: _Auxiliares
 		lineageTag: d9aa7640-2061-4f29-b64e-43da5809abed
 
-	/// Ventas reales del mismo período del año anterior. Moneda USD.
-	measure 'Ventas año anterior' =
-			CALCULATE(
-			    [Ventas totales],
-			    SAMEPERIODLASTYEAR(Calendario[Fecha])
-			)
+	/// Ventas totales del año anterior al año seleccionado dinámicamente. Depende de [_Año seleccionado]. Moneda USD.
+	measure 'Ventas año anterior' = CALCULATE([Ventas totales], FILTER(ALL(Calendario[Año]), Calendario[Año] = [_Año seleccionado] - 1))
 		formatString: $#,##0
 		displayFolder: Desempeño\Real
 		lineageTag: 525fb740-bb81-4141-883f-58435d13461f
@@ -244,6 +240,329 @@ table Medidas
 		formatString: 0.0%
 		displayFolder: Satisfacción\Puntajes
 		lineageTag: 0a832017-4883-4e42-9066-b7a41fb73503
+
+	/// Variación de Ventas totales vs Presupuesto del mismo período. Ícono + % desviación + Ppto $K. Ref label KPI card.
+	measure 'Ref Ventas Ppto' =
+			VAR _Real   = [Ventas totales]
+			VAR _Ppto   = [Presupuesto]
+			VAR _Var    = DIVIDE(_Real - _Ppto, ABS(_Ppto))
+			VAR _Icono  = IF(_Var >= 0, "▲ ", "▼ ")
+			VAR _Signo  = IF(_Var >= 0, "+", "–")
+			VAR _PctTxt = _Signo & FORMAT(ABS(_Var), "0.0%", "es-CL")
+			VAR _MontoK = "$" & FORMAT(ABS(_Ppto) / 1000, "#,##0", "es-CL") & "K"
+			RETURN IF(ISBLANK(_Ppto), BLANK(), _Icono & _PctTxt & "  ·  " & _MontoK)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000001
+
+	/// Variación de Ventas totales vs mismo período del año anterior. Ícono + % YoY + LY $K. Ref label KPI card.
+	measure 'Ref Ventas LY' =
+			VAR _Real   = [Ventas totales]
+			VAR _LY     = [Ventas año anterior]
+			VAR _Var    = DIVIDE(_Real - _LY, ABS(_LY))
+			VAR _Icono  = IF(_Var >= 0, "▲ ", "▼ ")
+			VAR _Signo  = IF(_Var >= 0, "+", "–")
+			VAR _PctTxt = _Signo & FORMAT(ABS(_Var), "0.0%", "es-CL")
+			VAR _MontoK = "$" & FORMAT(ABS(_LY) / 1000, "#,##0", "es-CL") & "K"
+			RETURN IF(ISBLANK(_LY), BLANK(), _Icono & _PctTxt & "  ·  " & _MontoK)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000002
+
+	/// Cumplimiento de ventas vs presupuesto. Muestra desviación sobre/bajo 100% y % cumplimiento. Ref label KPI card Presupuesto.
+	measure 'Ref Cumpl. Ppto' =
+			VAR _Cumpl    = [Cumplimiento presupuesto %]
+			VAR _Diff     = _Cumpl - 1
+			VAR _Icono    = IF(_Diff >= 0, "▲ ", "▼ ")
+			VAR _Signo    = IF(_Diff >= 0, "+", "–")
+			VAR _DiffTxt  = _Signo & FORMAT(ABS(_Diff), "0.0%", "es-CL")
+			VAR _CumplTxt = FORMAT(_Cumpl, "0.0%", "es-CL")
+			RETURN IF(ISBLANK([Presupuesto]), BLANK(), _Icono & _DiffTxt & "  ·  " & _CumplTxt)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000003
+
+	/// Variación del puntaje de satisfacción vs objetivo (85%). Muestra pp de diferencia y el objetivo. Ref label KPI card Satisfacción.
+	measure 'Ref Satisf. Objetivo' =
+			VAR _Real   = [Puntaje satisfacción]
+			VAR _Obj    = [Objetivo satisfacción]
+			VAR _Diff   = (_Real - _Obj) * 100
+			VAR _Icono  = IF(_Diff >= 0, "▲ ", "▼ ")
+			VAR _Signo  = IF(_Diff >= 0, "+", "–")
+			VAR _PpTxt  = _Signo & FORMAT(ABS(_Diff), "0.0", "es-CL") & "pp"
+			VAR _ObjTxt = FORMAT(_Obj, "0.0%", "es-CL")
+			RETURN IF(ISBLANK(_Real), BLANK(), _Icono & _PpTxt & "  ·  " & _ObjTxt)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000004
+
+	/// Color para KPI card Ventas. Verde (#059669) si Ventas ≥ Presupuesto, rojo (#dc2626) si menor, gris si sin datos.
+	measure 'Color Ventas' =
+			IF(
+			    ISBLANK([Ventas totales]) || ISBLANK([Presupuesto]),
+			    "#9ca3af",
+			    IF([Ventas totales] >= [Presupuesto], "#059669", "#dc2626")
+			)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000005
+
+	/// Color para KPI card Satisfacción. Verde (#059669) si Puntaje ≥ Objetivo (85%), rojo (#dc2626) si menor, gris si sin datos.
+	measure 'Color Satisfacción' =
+			IF(
+			    ISBLANK([Puntaje satisfacción]),
+			    "#9ca3af",
+			    IF([Puntaje satisfacción] >= [Objetivo satisfacción], "#059669", "#dc2626")
+			)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000006
+
+	/// Número del mes activo en el contexto (0 si no hay un único mes seleccionado). Auxiliar para lógica de período.
+	measure _MesSeleccionado = SELECTEDVALUE(Calendario[MesOrden], 0)
+		formatString: 0
+		displayFolder: _Auxiliares
+		lineageTag: bb010001-0001-0001-0001-000000000007
+
+	/// Último mes del año activo que tiene filas en DesempeñoTiendas. Controla el tope del acumulado YTD.
+	measure _UltimoMesConDatos =
+			CALCULATE(
+			    MAXX(
+			        SUMMARIZE('DesempeñoTiendas', Calendario[MesOrden]),
+			        Calendario[MesOrden]
+			    ),
+			    REMOVEFILTERS(Calendario[Mes]),
+			    REMOVEFILTERS(Calendario[MesOrden])
+			)
+		formatString: 0
+		displayFolder: _Auxiliares
+		lineageTag: bb010001-0001-0001-0001-000000000008
+
+	/// Texto descriptivo del período activo. Ejemplo: "Retail Performance · Ene 2015" o "Retail Performance 2015 · Ene – Dic".
+	measure 'Etiqueta contexto' =
+			VAR _Ano          = SELECTEDVALUE(Calendario[Año])
+			VAR _MesSel       = [_MesSeleccionado]
+			VAR _UltimoMes    = [_UltimoMesConDatos]
+			VAR _HayFiltroMes = ISFILTERED(Calendario[Mes]) || ISFILTERED(Calendario[MesOrden])
+			VAR _MesSel_txt   =
+			    CALCULATE(
+			        SELECTEDVALUE(Calendario[Mes]),
+			        Calendario[MesOrden] = _MesSel
+			    )
+			VAR _MesUlt_txt   =
+			    CALCULATE(
+			        SELECTEDVALUE(Calendario[Mes]),
+			        ALL(Calendario),
+			        Calendario[Año] = _Ano,
+			        Calendario[MesOrden] = _UltimoMes
+			    )
+			RETURN
+			    IF(
+			        _MesSel > 0,
+			        "Retail Performance · " & _MesSel_txt & " " & _Ano,
+			        IF(
+			            _HayFiltroMes,
+			            "Retail Performance · Selección múltiple de meses",
+			            IF(
+			                _UltimoMes = 1,
+			                "Retail Performance · " & _MesUlt_txt & " " & _Ano,
+			                "Retail Performance " & _Ano & " · Ene – " & _MesUlt_txt
+			            )
+			        )
+			    )
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000009
+
+	/// Variación absoluta de Ventas vs Presupuesto en $K. Ref label KPI card Cumplimiento.
+	measure 'Ref Var. Presupuesto $' =
+			VAR _Var    = [Variación presupuesto]
+			VAR _Icono  = IF(_Var >= 0, "▲ ", "▼ ")
+			VAR _Signo  = IF(_Var >= 0, "+", "–")
+			VAR _PptoK  = "$" & FORMAT(ABS([Presupuesto]) / 1000, "#,##0", "es-CL") & "K"
+			VAR _VarK   = _Signo & "$" & FORMAT(ABS(_Var) / 1000, "#,##0", "es-CL") & "K"
+			RETURN IF(ISBLANK([Presupuesto]), BLANK(), _Icono & _VarK & "  ·  " & _PptoK)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000010
+
+	/// Color para KPI card Cumplimiento presupuesto. Verde (#059669) si Cumplimiento ≥ 100%, rojo (#dc2626) si menor, gris si sin datos.
+	measure 'Color Cumplimiento' =
+			IF(
+			    ISBLANK([Cumplimiento presupuesto %]),
+			    "#9ca3af",
+			    IF([Cumplimiento presupuesto %] >= 1, "#059669", "#dc2626")
+			)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000011
+
+	/// Objetivo acumulado de frescos Same Store. Target = $600/tienda/día × días transcurridos en el año hasta fin del último mes × N° tiendas SS. Equivale a la fórmula QlikView: 600 × DayNumberOfYear(max(MonthEnd(Date))) × Count(DISTINCT Store where Same_Store='Yes').
+	measure 'Objetivo frescos SS' =
+			VAR _MaxFecha   = EOMONTH(MAX(Calendario[Fecha]), 0)
+			VAR _Ano        = YEAR(_MaxFecha)
+			VAR _DiasAno    = DATEDIFF(DATE(_Ano, 1, 1), _MaxFecha, DAY) + 1
+			VAR _SameStores =
+			    CALCULATE(
+			        DISTINCTCOUNT(VentasFrescos[Store]),
+			        VentasFrescos[Same_Store] = "Yes",
+			        ALL(Calendario)
+			    )
+			RETURN 600 * _DiasAno * _SameStores
+		formatString: $#,##0
+		displayFolder: Frescos\Objetivos
+		lineageTag: bb010001-0001-0001-0001-000000000012
+
+	/// Variación de Ventas frescos SS vs Objetivo acumulado. Formato: "▲ +5,2%  ·  $5,6M". Ref label KPI card Frescos.
+	measure 'Ref Frescos SS Objetivo' =
+			VAR _Real   = [Ventas frescos misma tienda]
+			VAR _Target = [Objetivo frescos SS]
+			VAR _Var    = DIVIDE(_Real - _Target, ABS(_Target))
+			VAR _Icono  = IF(_Var >= 0, "▲ ", "▼ ")
+			VAR _Signo  = IF(_Var >= 0, "+", "–")
+			VAR _PctTxt = _Signo & FORMAT(ABS(_Var), "0.0%", "es-CL")
+			VAR _MontoM = "$" & FORMAT(ABS(_Target) / 1000000, "#,##0.0", "es-CL") & "M"
+			RETURN IF(ISBLANK(_Target), BLANK(), _Icono & _PctTxt & "  ·  " & _MontoM)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000013
+
+	/// Color KPI card Frescos SS. Verde (#059669) si Ventas SS ≥ Objetivo acumulado, rojo (#dc2626) si menor, gris si sin datos.
+	measure 'Color Frescos SS' =
+			IF(
+			    ISBLANK([Ventas frescos misma tienda]) || ISBLANK([Objetivo frescos SS]),
+			    "#9ca3af",
+			    IF([Ventas frescos misma tienda] >= [Objetivo frescos SS], "#059669", "#dc2626")
+			)
+		displayFolder: KPI
+		lineageTag: bb010001-0001-0001-0001-000000000014
+
+	/// Variación de Ventas frescos misma tienda vs mismo período del año anterior. Formato: "▲ +5,2%  ·  $5,3M". Ref label KPI card Frescos.
+	measure 'Ref Frescos SS LY' =
+			VAR _Real   = [Ventas frescos misma tienda]
+			VAR _LY     = CALCULATE([Ventas frescos misma tienda], SAMEPERIODLASTYEAR(Calendario[Fecha]))
+			VAR _Var    = DIVIDE(_Real - _LY, ABS(_LY))
+			VAR _Icono  = IF(_Var >= 0, "▲ ", "▼ ")
+			VAR _Signo  = IF(_Var >= 0, "+", "–")
+			VAR _PctTxt = _Signo & FORMAT(ABS(_Var), "0.0%", "es-CL")
+			VAR _MontoM = "$" & FORMAT(ABS(_LY) / 1000000, "#,##0.0", "es-CL") & "M"
+			RETURN IF(ISBLANK(_LY), BLANK(), _Icono & _PctTxt & "  ·  " & _MontoM)
+		displayFolder: KPI
+		lineageTag: a0b20413-079e-4564-aef3-c0e9b3e26293
+
+	/// Color para KPI YoY. Verde (#059669) si Ventas YoY % ≥ 0, rojo (#dc2626) si negativo, gris si sin datos.
+	measure 'Color YoY %' =
+			IF(
+			    ISBLANK([Ventas YoY %]),
+			    "#9ca3af",
+			    IF([Ventas YoY %] >= 0, "#059669", "#dc2626")
+			)
+		displayFolder: KPI
+		lineageTag: 88da33ab-6134-45e8-95e6-f03d9e282749
+
+	/// Ventas acumuladas YTD del mismo período del año anterior (2014 cuando el máximo año es 2015). Moneda USD.
+	measure 'Ventas YTD año anterior' = CALCULATE([Ventas YTD], SAMEPERIODLASTYEAR(Calendario[Fecha]))
+		formatString: $#,##0
+		displayFolder: Desempeño\Real
+		lineageTag: dbc30000-2026-4001-8001-000000000001
+
+	/// Ventas de frescos acumuladas YTD del mismo período del año anterior. Moneda USD.
+	measure 'Ventas frescos YTD año anterior' = CALCULATE([Ventas frescos YTD], SAMEPERIODLASTYEAR(Calendario[Fecha]))
+		formatString: $#,##0
+		displayFolder: Frescos\Ventas
+		lineageTag: dbc30000-2026-4001-8001-000000000002
+
+	/// Color para variación YoY de ventas de frescos. Verde (#059669) si ≥ 0, rojo (#dc2626) si negativo, gris si sin datos.
+	measure 'Color Frescos YoY %' =
+			IF(
+			    ISBLANK([Ventas frescos YoY %]),
+			    "#9ca3af",
+			    IF([Ventas frescos YoY %] >= 0, "#059669", "#dc2626")
+			)
+		displayFolder: KPI
+		lineageTag: dbc30000-2026-4001-8001-000000000003
+
+	/// Año seleccionado dinámicamente. Usa SELECTEDVALUE si hay filtro de año; MAX(Año) si no hay filtro activo.
+	measure '_Año seleccionado' = IF(ISFILTERED(Calendario[Año]), SELECTEDVALUE(Calendario[Año]), MAX(Calendario[Año]))
+		formatString: 0
+		displayFolder: _Auxiliares
+		lineageTag: dbc30000-2026-4001-8002-000000000001
+
+	/// Ventas totales filtradas al año seleccionado dinámicamente. Equivale a "[Año actual]". Moneda USD.
+	measure 'Ventas año actual' = CALCULATE([Ventas totales], FILTER(ALL(Calendario[Año]), Calendario[Año] = [_Año seleccionado]))
+		formatString: $#,##0
+		displayFolder: Desempeño\Real
+		lineageTag: dbc30000-2026-4001-8002-000000000002
+
+	/// Ventas de frescos (misma tienda) filtradas al año seleccionado. Moneda USD.
+	measure 'Ventas frescos año actual' = CALCULATE([Ventas frescos misma tienda], FILTER(ALL(Calendario[Año]), Calendario[Año] = [_Año seleccionado]))
+		formatString: $#,##0
+		displayFolder: Frescos\Ventas
+		lineageTag: dbc30000-2026-4001-8002-000000000003
+
+	/// Ventas de frescos (misma tienda) del año anterior al seleccionado. Moneda USD.
+	measure 'Ventas frescos año anterior' = CALCULATE([Ventas frescos misma tienda], FILTER(ALL(Calendario[Año]), Calendario[Año] = [_Año seleccionado] - 1))
+		formatString: $#,##0
+		displayFolder: Frescos\Ventas
+		lineageTag: dbc30000-2026-4001-8002-000000000004
+
+	/// Puntaje de satisfacción filtrado al año seleccionado dinámicamente. Escala 0-100%.
+	measure 'Puntaje satisfacción año actual' = CALCULATE([Puntaje satisfacción], FILTER(ALL(Calendario[Año]), Calendario[Año] = [_Año seleccionado]))
+		formatString: 0.0%
+		displayFolder: Satisfacción\Puntajes
+		lineageTag: dbc30000-2026-4001-8002-000000000005
+
+	/// Constante 100% (valor máximo teórico de satisfacción). Usar como barra de referencia en visuals comparativos.
+	measure '_Target 100%' = 1
+		formatString: 0%
+		displayFolder: _Auxiliares
+		lineageTag: dbc30000-2026-4001-8002-000000000006
+
+	/// Título dinámico "Sales vs Budget - [año]" para visual comparativo de ventas vs presupuesto.
+	measure '_Titulo Sales vs Budget' = "Sales vs Budget - " & [_Año seleccionado]
+		displayFolder: KPI
+		lineageTag: dbc30000-2026-4001-8002-000000000007
+
+	/// Título dinámico "Fresh Food Sales vs Target - [año]" para visual comparativo de frescos.
+	measure '_Titulo Fresh Food' = "Fresh Food Sales vs Target - " & [_Año seleccionado]
+		displayFolder: KPI
+		lineageTag: dbc30000-2026-4001-8002-000000000008
+
+	/// Título dinámico "Customer Satisfaction - [año]" para visual de satisfacción.
+	measure '_Titulo Customer Satis' = "Customer Satisfaction - " & [_Año seleccionado]
+		displayFolder: KPI
+		lineageTag: dbc30000-2026-4001-8002-000000000009
+
+	/// Texto de footer para visual Sales vs Budget. Formato: "$X,XXX,XXX   Budget: $Y,YYY,YYY".
+	measure '_Footer Sales' = FORMAT([Ventas año actual], "$#,##0", "es-CL") & "   Budget: " & FORMAT([Presupuesto], "$#,##0", "es-CL")
+		displayFolder: KPI
+		lineageTag: dbc30000-2026-4001-8002-000000000010
+
+	/// Texto de footer para visual Fresh Food Sales. Formato: "Fresh Food Sales: $X,XXX   Target: $Y,YYY".
+	measure '_Footer Fresh Food' = "Fresh Food Sales: " & FORMAT([Ventas frescos año actual], "$#,##0", "es-CL") & "   Target: " & FORMAT([Objetivo frescos SS], "$#,##0", "es-CL")
+		displayFolder: KPI
+		lineageTag: dbc30000-2026-4001-8002-000000000011
+
+	/// Texto de footer para visual Customer Satisfaction. Formato: "Customer Satisfaction: X.X%   Target: Y.Y%".
+	measure '_Footer Customer Satis' = "Customer Satisfaction: " & FORMAT([Puntaje satisfacción año actual], "0.0%", "es-CL") & "   Target: " & FORMAT([Objetivo satisfacción], "0.0%", "es-CL")
+		displayFolder: KPI
+		lineageTag: dbc30000-2026-4001-8002-000000000012
+
+	/// Variación YoY de ventas con símbolo direccional. ▲ verde si positivo, ▼ rojo si negativo. Usar en matrix scorecard.
+	measure '_Var Ventas YoY' =
+			IF(
+			    ISBLANK([Ventas YoY %]),
+			    BLANK(),
+			    IF([Ventas YoY %] >= 0,
+			       "▲ " & FORMAT([Ventas YoY %], "0.0%", "es-CL"),
+			       "▼ " & FORMAT(ABS([Ventas YoY %]), "0.0%", "es-CL")
+			    )
+			)
+		displayFolder: Desempeño\Real
+		lineageTag: dbc30000-2026-4001-8002-000000000013
+
+	/// Variación YoY de frescos con símbolo direccional. ▲ verde si positivo, ▼ rojo si negativo. Usar en matrix scorecard.
+	measure '_Var Frescos YoY' =
+			IF(
+			    ISBLANK([Ventas frescos YoY %]),
+			    BLANK(),
+			    IF([Ventas frescos YoY %] >= 0,
+			       "▲ " & FORMAT([Ventas frescos YoY %], "0.0%", "es-CL"),
+			       "▼ " & FORMAT(ABS([Ventas frescos YoY %]), "0.0%", "es-CL")
+			    )
+			)
+		displayFolder: Frescos\Ventas
+		lineageTag: dbc30000-2026-4001-8002-000000000014
 
 	partition Medidas = m
 		mode: import

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "b319e5046f614b78c06f",
+  "position": {
+    "x": 416.18966977138018,
+    "y": 56.35901778154107,
+    "z": 0,
+    "height": 299.13632514817954,
+    "width": 299.13632514817954
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Categorías"
+                    }
+                  },
+                  "Property": "Categoría"
+                }
+              },
+              "queryRef": "Min(Categorías.Categoría)",
+              "nativeQueryRef": "Categoría"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ventas frescos"
+                }
+              },
+              "queryRef": "Medidas.Ventas frescos",
+              "nativeQueryRef": "Ventas frescos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
